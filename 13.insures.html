@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kimberley Travel & Tour | Insurance</title>
+    <link rel="icon" type="image/png" href="img/kimberley.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables */
+        :root {
+            /* Light Mode Colors */
+            --ctrip-blue: #22bcb0;
+            --ctrip-orange: #22bcb0;
+            --ctrip-blue-dark: #0b3c37;
+            --ctrip-blue-low: #22bcaf42;
+            --bodyBg: #ffffff;
+            --headSideBg: #ffffff;
+            --footerBg: #f9f9f9;
+            --text-color: #333;
+            --sidebar-width: 250px;
+            --header-height: 60px;
+            --gold-text: #dab777;
+            --border-color: #e0e0e0;
+            --cardBg: #ffffff;
+
+            /* Theme Colors */
+            --primary-bg: #ffffff;
+            --primary-text: #1a1a1a;
+            --secondary-bg: #f5f5f5;
+            --card-bg: #ffffff;
+            --footer-bg: #f9f9f9;
+            --header-bg: #ffffff;
+            --sidebar-bg: #ffffff;
+            --toggle-color: #22bcb0;
+            --toggle-off-bg: #e9e9e9;
+            --toggle-on-bg: var(--toggle-color);
+
+            /* Additional variables */
+            --primary-color: #00b894;
+            --primary-dark: #00a884;
+            --bg-color: #ffffff;
+            --text-muted: #666666;
+            --text-light: #999999;
+            --secondary-color: #f1f8f5;
+            --accent-color: #e8f7f3;
+            --footer-text: #666666;
+            --table-header-bg: #f1f8f5;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --danger-color: #e74c3c;
+            --transition-speed: 0.3s;
+            --hover-bg: rgba(0, 184, 148, 0.1);
+        }
+
+        .dark-theme {
+            /* Dark Mode Colors */
+            --ctrip-blue: #22bcb0;
+            --ctrip-orange: #22bcb0;
+            --headSideBg: #1a1a1a;
+            --bodyBg: #121212;
+            --footerBg: #252525;
+            --sidebar-width: 250px;
+            --header-height: 60px;
+            --gold-text: #EDBC6A;
+            --border-color: #444444;
+            --cardBg: #2d2d2d;
+
+            --primary-bg: #121212;
+            --primary-text: #f0f0f0;
+            --secondary-bg: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --footer-bg: #252525;
+            --header-bg: #1a1a1a;
+            --sidebar-bg: #1a1a1a;
+            --toggle-color: #22bcb0;
+            --toggle-off-bg: #444;
+            --toggle-on-bg: var(--toggle-color);
+
+            --primary-color: #00d8a7;
+            --primary-dark: #00b894;
+            --bg-color: #121212;
+            --text-color: #ffffff;
+            --text-muted: #cccccc;
+            --text-light: #999999;
+            --secondary-color: #2a3d35;
+            --border-color: #444444;
+            --footer-text: #cccccc;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bodyBg);
+            color: var(--primary-text);
+            min-height: 100vh;
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            padding-top: var(--header-height);
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* ===== HEADER ===== */
+        .main-header {
+            width: 100%;
+            height: var(--header-height);
+            background-color: var(--headSideBg);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            transition: background-color var(--transition-speed), border-color var(--transition-speed);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 20%;
+            height: 100%;
+            gap: 15px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .website-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--ctrip-blue);
+            white-space: nowrap;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            overflow: hidden;
+            flex: 1;
+            max-width: 400px;
+            min-width: 200px;
+            transition: border-color var(--transition-speed);
+        }
+
+        .search-bar input {
+            border: none;
+            padding: 8px 12px;
+            width: 100%;
+            outline: none;
+            background-color: var(--headSideBg);
+            color: var(--primary-text);
+            font-size: 14px;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        .search-bar button {
+            background-color: var(--ctrip-blue);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        .search-bar button:hover {
+            background-color: #1a9a8f;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .header-nav a {
+            text-decoration: none;
+            color: var(--primary-text);
+            padding: 0 6px;
+            font-size: 13px;
+            transition: color 0.2s;
+            white-space: nowrap;
+        }
+
+        .header-nav a:hover {
+            color: var(--ctrip-blue);
+        }
+
+        .header-nav span {
+            color: var(--border-color);
+            font-size: 13px;
+            transition: color var(--transition-speed);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--primary-text);
+            cursor: pointer;
+            margin-left: 10px;
+            transition: color var(--transition-speed);
+        }
+
+        /* Dropdowns */
+        .dropdown-container {
+            position: relative;
+            padding: 0 5px;
+        }
+
+        .dropdown-toggle {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            min-width: 250px;
+            background-color: var(--headSideBg);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            z-index: 1002;
+            padding: 10px 0;
+            transition: background-color var(--transition-speed), border-color var(--transition-speed);
+        }
+
+        .order-dropdown-menu {
+            left: 0;
+            right: auto;
+        }
+
+        .contact-dropdown-menu {
+            left: auto;
+            right: 0;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 8px 15px;
+            color: var(--primary-text);
+            text-decoration: none;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        .dropdown-menu a:hover {
+            background-color: var(--footerBg);
+        }
+
+        .dropdown-menu hr {
+            border: none;
+            border-top: 1px solid var(--border-color);
+            margin: 5px 0;
+            transition: border-color var(--transition-speed);
+        }
+
+        .contact-dropdown-menu p {
+            padding: 5px 15px;
+            font-size: 13px;
+            color: var(--ctrip-blue);
+        }
+
+        .customer-center {
+            display: block;
+            background-color: var(--ctrip-blue);
+            color: white;
+            text-align: center;
+            padding: 8px;
+            border-radius: 4px;
+            margin: 0 15px 10px;
+            text-decoration: none;
+        }
+
+        .dropdown-container:hover .dropdown-menu {
+            display: block;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            display: inline-block;
+        }
+
+        .theme-switch-checkbox {
+            display: none;
+        }
+
+        .theme-switch-label {
+            display: block;
+            overflow: hidden;
+            cursor: pointer;
+            background-color: var(--toggle-off-bg);
+            border-radius: 20px;
+            height: 27px;
+            width: 60px;
+            position: relative;
+            transition: background-color 0.3s;
+        }
+
+        .theme-switch-slider {
+            display: block;
+            width: 27px;
+            height: 27px;
+            background: #fff;
+            position: absolute;
+            z-index: 5;
+            top: 0;
+            bottom: 0;
+            right: 33px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 0, 0, 0.112);
+            transition: all 0.3s;
+        }
+
+        .theme-switch-checkbox:checked+.theme-switch-label {
+            background-color: var(--toggle-on-bg);
+        }
+
+        .theme-switch-checkbox:checked+.theme-switch-label .theme-switch-slider {
+            right: 0px;
+        }
+
+        .theme-switch-checkbox:checked+.theme-switch-label::before {
+            content: '☀️';
+            position: absolute;
+            left: 8px;
+            top: 3px;
+            font-size: 14px;
+            z-index: 2;
+        }
+
+        .theme-switch-label::after {
+            content: '🌙';
+            position: absolute;
+            right: 8px;
+            top: 2px;
+            font-size: 14px;
+            z-index: 2;
+        }
+
+        /* ===== FIXED SIDEBAR (ALWAYS EXPANDED) ===== */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--headSideBg);
+            border-right: 1px solid var(--border-color);
+            position: fixed;
+            top: var(--header-height);
+            left: 0;
+            height: calc(100vh - var(--header-height));
+            z-index: 900;
+            overflow-y: auto;
+            transition: background-color var(--transition-speed), border-color var(--transition-speed);
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li.menu-item {
+            position: relative;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar li.menu-item > a {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: var(--primary-text);
+            transition: background-color 0.2s, color 0.2s;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .sidebar li.menu-item > a:hover {
+            background-color: var(--ctrip-blue-low);
+            color: var(--ctrip-blue);
+        }
+
+        .sidebar li.menu-item.active {
+            border-left-color: var(--ctrip-blue);
+            background-color: var(--ctrip-blue-low);
+        }
+
+        .sidebar i {
+            font-size: 20px;
+            width: 30px;
+            text-align: center;
+        }
+
+        .sidebar .text {
+            font-size: 15px;
+            white-space: nowrap;
+        }
+
+        .sub-menu {
+            display: none;
+            background-color: var(--footerBg);
+            padding-left: 0;
+            transition: background-color var(--transition-speed);
+        }
+
+        .sidebar li.menu-item.active .sub-menu {
+            display: block;
+        }
+
+        .sub-menu li a {
+            display: block;
+            padding: 12px 20px 12px 50px;
+            font-size: 14px;
+            color: var(--primary-text);
+            text-decoration: none;
+            border-left: 3px solid transparent;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+            cursor: pointer;
+        }
+
+        .sub-menu li a:hover {
+            color: var(--ctrip-blue);
+            background-color: var(--bodyBg);
+        }
+
+        /* Mobile Navigation Menu */
+        .mobile-nav-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 9999;
+        }
+
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 280px;
+            height: 100%;
+            background: var(--headSideBg);
+            z-index: 10000;
+            transition: right 0.3s ease, background-color var(--transition-speed);
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            transition: border-color var(--transition-speed);
+        }
+
+        .mobile-nav-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary-text);
+            cursor: pointer;
+            transition: color var(--transition-speed);
+        }
+
+        .mobile-nav-menu {
+            list-style: none;
+            padding: 0;
+        }
+
+        .mobile-nav-menu li {
+            margin-bottom: 10px;
+        }
+
+        .mobile-nav-menu a {
+            display: block;
+            padding: 12px 15px;
+            color: var(--primary-text);
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s, color var(--transition-speed);
+            cursor: pointer;
+        }
+
+        .mobile-nav-menu a:hover {
+            background: var(--ctrip-blue-low);
+            color: var(--ctrip-blue);
+        }
+
+        /* ===== MAIN CONTENT WRAPPER ===== */
+        .main-content-wrapper {
+            display: flex;
+            max-width: 1400px;
+            margin: 1rem auto;
+            padding-left: 10%;
+            gap: 2rem;
+            background-color: transparent;
+        }
+
+        .main-content-area {
+            flex: 1;
+            min-width: 0;
+            background-color: transparent;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #00997a 100%);
+            color: white;
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Insurance Selection Form */
+        .insurance-form {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 4px 12px var(--shadow-color);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: background-color var(--transition-speed), box-shadow var(--transition-speed);
+        }
+
+        .insurance-form h3 {
+            margin-bottom: 1.5rem;
+            color: var(--primary-text);
+        }
+
+        .insurance-form label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+            color: var(--primary-text);
+        }
+
+        .insurance-form input,
+        .insurance-form select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background-color: var(--bg-color);
+            color: var(--primary-text);
+            transition: background-color var(--transition-speed), border-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        .date-group {
+            display: flex;
+            align-items: center;
+        }
+
+        .date-group input:first-child {
+            border-radius: 4px 0 0 4px;
+        }
+
+        .date-group span {
+            padding: 0.5rem;
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-left: none;
+            border-right: none;
+            color: var(--primary-text);
+            transition: background-color var(--transition-speed), border-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        .date-group input:last-child {
+            border-radius: 0 4px 4px 0;
+        }
+
+        .travelers-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .traveler-input {
+            flex: 1;
+            display: flex;
+        }
+
+        .traveler-input span {
+            padding: 0.5rem;
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 4px 0 0 4px;
+            white-space: nowrap;
+            color: var(--primary-text);
+            transition: background-color var(--transition-speed), border-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        .traveler-input input {
+            flex: 1;
+            padding: 0.5rem;
+            border: 1px solid var(--border-color);
+            border-left: none;
+            border-radius: 0 4px 4px 0;
+            text-align: center;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color var(--transition-speed);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .disclaimer {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 2rem;
+            padding: 1rem;
+            background-color: var(--secondary-bg);
+            border-radius: 5px;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        .disclaimer p {
+            margin: 0;
+            color: var(--text-muted);
+        }
+
+        /* Insurance Types */
+        .insurance-types {
+            background-color: transparent;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary-text);
+            font-size: 2rem;
+        }
+
+        .types-grid {
+            display: flex;
+            flex-wrap: wrap;
+            margin: -0.75rem;
+        }
+
+        .type-card {
+            flex: 1 1 300px;
+            padding: 0.75rem;
+        }
+
+        .type-card-inner {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px var(--shadow-color);
+            padding: 1.5rem;
+            text-align: center;
+            transition: all var(--transition-speed);
+            cursor: pointer;
+            height: 100%;
+        }
+
+        .type-card-inner:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px var(--shadow-color);
+        }
+
+        .type-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .type-card-inner h5 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-text);
+        }
+
+        .type-card-inner p {
+            margin: 0;
+            color: var(--text-muted);
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: flex;
+            flex-wrap: wrap;
+            margin: -1rem;
+        }
+
+        .feature-card {
+            flex: 1 1 250px;
+            padding: 1rem;
+        }
+
+        .feature-card-inner {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px var(--shadow-color);
+            padding: 1.5rem;
+            height: 100%;
+            transition: all var(--transition-speed);
+        }
+
+        .feature-card-inner:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px var(--shadow-color);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card-inner h5 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-text);
+        }
+
+        .feature-card-inner p {
+            margin: 0;
+            color: var(--text-muted);
+        }
+
+        /* Process Steps */
+        .process-steps {
+            margin-bottom: 3rem;
+        }
+
+        .steps-grid {
+            display: flex;
+            flex-wrap: wrap;
+            margin: -0.75rem;
+        }
+
+        .step-card {
+            flex: 1 1 250px;
+            padding: 0.75rem;
+        }
+
+        .step-card-inner {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px var(--shadow-color);
+            height: 100%;
+            transition: all var(--transition-speed);
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-weight: bold;
+        }
+
+        .step-card-inner h5 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-text);
+        }
+
+        .step-card-inner p {
+            margin: 0;
+            color: var(--text-muted);
+        }
+
+        /* Partners */
+        .partners-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .partner-logo {
+            height: 50px;
+            margin: 0 1rem 1rem;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all var(--transition-speed);
+        }
+
+        .partner-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+            transition: border-color var(--transition-speed);
+        }
+
+        .faq-question {
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--primary-text);
+            user-select: none;
+        }
+
+        .faq-question i {
+            transition: transform var(--transition-speed);
+        }
+
+        .faq-answer {
+            margin-top: 0.5rem;
+            display: none;
+            color: var(--text-muted);
+        }
+
+        .faq-answer p {
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-answer p:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-more {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .faq-more a {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            text-decoration: none;
+            border-radius: 4px;
+            display: inline-block;
+            transition: all var(--transition-speed);
+            cursor: pointer;
+        }
+
+        .faq-more a:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--footer-bg);
+            padding: 40px 0 20px;
+            margin-top: 40px;
+            border-top: 1px solid var(--border-color);
+            transition: background-color var(--transition-speed), border-color var(--transition-speed);
+        }
+
+        .footer-links {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .footer-link {
+            display: inline-block;
+            margin: 0 12px;
+            color: var(--footer-text);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        .footer-link:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-link i {
+            margin-right: 0.25rem;
+        }
+
+        .footer-grid {
+            margin-top: 30px;
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            text-align: left;
+        }
+
+        .footer-column {
+            flex: 1 1 250px;
+            padding: 0.5rem;
+        }
+
+        .footer-column h5 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: var(--primary-text);
+            transition: color var(--transition-speed);
+        }
+
+        .footer-column a {
+            display: block;
+            color: var(--footer-text);
+            text-decoration: none;
+            margin-bottom: 8px;
+            font-size: 14px;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        .footer-column a:hover {
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            margin-top: 1.5rem;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-light);
+            transition: color var(--transition-speed);
+        }
+
+        .copyright span {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* Floating Action Bar */
+        .floating-bar {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 999;
+            background: var(--headSideBg);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 12px var(--shadow-color);
+            border-radius: 6px;
+            overflow: hidden;
+            transition: background-color var(--transition-speed), border-color var(--transition-speed), box-shadow var(--transition-speed);
+        }
+
+        .floating-bar a {
+            display: block;
+            padding: 12px;
+            text-align: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 12px;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .floating-bar a:last-child {
+            border-bottom: none;
+        }
+
+        .floating-bar a:hover {
+            color: var(--primary-color);
+        }
+
+        .floating-bar a i {
+            display: block;
+            font-size: 18px;
+            margin-bottom: 3px;
+        }
+
+        /* Responsive Design */
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .website-name {
+                font-size: 16px;
+            }
+            
+            .header-nav a {
+                padding: 0 4px;
+                font-size: 12px;
+            }
+            
+            .dropdown-menu {
+                min-width: 220px;
+            }
+
+            .header-content {
+                padding: 0 10px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .mobile-menu-btn {
+                display: none;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main-content-wrapper {
+                margin-left: 0;
+                padding: 15px;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .header-nav a:not(.icon-link):not(.dropdown-toggle) {
+                display: none;
+            }
+
+            .header-nav span {
+                display: none;
+            }
+
+            .website-name {
+                font-size: 16px;
+            }
+
+            .logo {
+                width: 30px;
+                height: 30px;
+            }
+
+            .search-bar {
+                min-width: 150px;
+            }
+
+            .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .type-card,
+            .feature-card,
+            .step-card {
+                flex: 1 1 100%;
+            }
+
+            .footer-link {
+                display: block;
+                margin: 5px 0;
+            }
+
+            .header-content {
+                padding: 0 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-content {
+                padding: 0 10px;
+                gap: 8px;
+            }
+
+            .search-bar input {
+                padding: 6px 8px;
+                font-size: 12px;
+            }
+
+            .search-bar button {
+                padding: 6px 8px;
+            }
+
+            .floating-bar {
+                right: 10px;
+            }
+
+            .floating-bar a {
+                padding: 8px;
+                font-size: 10px;
+            }
+
+            .floating-bar a i {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <img class="logo" src="img/kimberley.jpg" alt="Kimberley Logo">
+                <span class="website-name">Kimberley Travel & Tour</span>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Search...">
+                <button type="button"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <nav class="header-nav">
+                <a href="#">Log in</a><span>|</span>
+                <a href="#">Register</a><span>|</span>
+
+                <div class="dropdown-container" id="myOrdersDropdown">
+                    <a href="#" class="dropdown-toggle">My Orders <i class="fa-solid fa-caret-down"></i></a>
+                    <div class="dropdown-menu order-dropdown-menu">
+                        <a href="#"><i class="fa-solid fa-plane"></i> Flight tickets</a>
+                        <a href="#"><i class="fa-solid fa-hotel"></i> Hotel bookings</a>
+                        <a href="#"><i class="fa-solid fa-map-location-dot"></i> Travel orders</a>
+                        <a href="#"><i class="fa-solid fa-train"></i> Train tickets</a>
+                        <a href="#"><i class="fa-solid fa-list-ul"></i> All orders</a>
+                        <hr>
+                        <a href="#"><i class="fa-solid fa-mobile-screen-button"></i> Check via phone</a>
+                    </div>
+                </div>
+
+                <span>|</span>
+
+                <div class="dropdown-container" id="contactCustomerServiceDropdown">
+                    <a href="#" class="dropdown-toggle">Contact <i class="fa-solid fa-caret-down"></i></a>
+                    <div class="dropdown-menu contact-dropdown-menu">
+                        <a href="#" class="customer-center">Customer Center ></a>
+                        <hr>
+                        <p>Domestic: 95010</p>
+                        <p>HK: +852-3008-3295</p>
+                        <p>Macao: +86-21 3406-4888</p>
+                    </div>
+                </div>
+
+                <a href="#" class="icon-link"><i class="fa-solid fa-phone"></i></a>
+                <a href="#" class="icon-link"><i class="fa-solid fa-heart"></i></a>
+
+                <div class="theme-toggle" id="theme-toggle">
+                    <input type="checkbox" id="theme-switch" class="theme-switch-checkbox">
+                    <label for="theme-switch" class="theme-switch-label">
+                        <span class="theme-switch-slider"></span>
+                    </label>
+                </div>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-header">
+            <h3>Menu</h3>
+            <button class="mobile-nav-close" id="mobileNavClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="mobile-nav-menu">
+            <li><a href="index.html"><i class="fas fa-hotel"></i> Hotel</a></li>
+            <li><a href="domesticAirfare.html"><i class="fas fa-plane"></i> Airfare</a></li>
+            <li><a href="#"><i class="fas fa-train"></i> Train tickets</a></li>
+            <li><a href="1.Travel-page.html"><i class="fas fa-flag"></i> Travel</a></li>
+            <li><a href="#"><i class="fas fa-ticket"></i> Tickets & Events</a></li>
+            <li><a href="busTicket.html"><i class="fas fa-bus"></i> Bus and boat</a></li>
+            <li><a href="domesticCarRental.html"><i class="fas fa-car"></i> Car</a></li>
+            <li><a href="guide.html"><i class="fas fa-map-location-dot"></i> Guide</a></li>
+            <li><a href="review.html"><i class="fas fa-star"></i> Review</a></li>
+            <li><hr></li>
+            <li><a href="#">Log in</a></li>
+            <li><a href="#">Register</a></li>
+            <li><a href="#">My Orders</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-content-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-content">
+                <nav>
+                    <ul>
+                        <li class="menu-item" id="menu-hotel">
+                            <a href="index.html">
+                                <i class="fa-solid fa-hotel"></i>
+                                <span class="text">Hotel</span>
+                            </a>
+                            <ul class="sub-menu">
+                                <li><a href="index.html">Domestic hotels</a></li>
+                                <li><a href="Overseashote.html">Overseas Hotels</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="menu-item" id="menu-flight">
+                            <a href="domesticAirfare.html">
+                                <i class="fa-solid fa-plane"></i>
+                                <span class="text">Airfare</span>
+                            </a>
+                            <ul class="sub-menu">
+                                <li><a href="domesticAirfare.html">Domestic/International,Hong Kong,Macao and Taiwan</a></li>
+                                <li><a href="mapAirfare.html">Discounted airfares</a></li>
+                                <li><a href="flightStatusAirfare.html">Flight status</a></li>
+                                <li><a href="Check-in-and-seat-selection.html">Check-in and seat selection</a></li>
+                                <li><a href="refund&rescheduling.html">Refund and rescheduling</a></li>
+                                <li><a href="Reimbursementvouchers.html">Reimbursement vouchers</a></li>
+                                <li><a href="guideAirfare.html">Airport Guide</a></li>
+                                <li><a href="customizedAirfare.html">Customized charter flights</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="menu-item active" id="menu-travels">
+                            <a href="1.Travel-page.html">
+                                <i class="fa-solid fa-flag"></i>
+                                <span class="text">Travel</span>
+                            </a>
+                            <ul class="sub-menu">
+                                <li><a href="1.Travel-page.html">Tourism Homepage</a></li>
+                                <li><a href="2.Travelling-with-group.html">Group tour</a></li>
+                                <li><a href="3.Private-group.html">Private tour</a></li>
+                                <li><a href="4.Free-walking.html">Independent travel</a></li>
+                                <li><a href="5.Cruise-line.html">Cruise ship</a></li>
+                                <li><a href="6.Day-trip.html">Day trip</a></li>
+                                <li><a href="7.Customized-tourism.html">Customized travel</a></li>
+                                <li><a href="8.Surrounding.html">Local tours</a></li>
+                                <li><a href="9.Heigh-end-tour.html">High-end travel</a></li>
+                                <li><a href="10.Theme-tour.html">Theme Tour</a></li>
+                                <li><a href="11.Study-tour.html">Study Abroad</a></li>
+                                <li><a href="12.Visa.html">Visa</a></li>
+                                <li><a href="13.insures.html" class="active">Insurance</a></li>
+                                <li><a href="14.Bussiness-club-award.html">Coporate MICE</a></li>
+                                <li><a href="15.Destination.html">Destination</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="menu-item" id="menu-tickets">
+                            <a href="#">
+                                <i class="fa-solid fa-ticket"></i>
+                                <span class="text">Tickets & Events</span>
+                            </a>
+                            <ul class="sub-menu">
+                                <li><a href="#">Event Tickets</a></li>
+                                <li><a href="#">Concert Tickets</a></li>
+                                <li><a href="#">Sports Tickets</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="menu-item" id="menu-busboat">
+                            <a href="busTicket.html">
+                                <i class="fa-solid fa-bus"></i>
+                                <span class="text">Bus and boat tickets</span>
+                            </a>
+                            <ul class="sub-menu">
+                                <li><a href="busTicket.html">Bus ticket</a></li>
+                                <li><a href="boatTicket.html">Boat ticket</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="menu-item" id="menu-car">
+                            <a href="domesticCarRental.html">
+                                <i class="fa-solid fa-car"></i>
+                                <span class="text">Car</span>
+                            </a>
+                            <ul class="sub-menu">
+                                <li><a href="domesticCarRental.html">Domestic car rental</a></li>
+                                <li><a href="overseaCaarRental.html">Overseas car rental</a></li>
+                                <li><a href="airportpickup.html">Airport pick-up and drop-off station</a></li>
+                                <li><a href="dailyCarRental.html">Daily car rental</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="menu-item" id="menu-guide">
+                            <a href="guide.html">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                                <span class="text">Guide</span>
+                            </a>
+                            <ul class="sub-menu">
+                                <li><a href="guide.html">Guide</a></li>
+                                <li><a href="travel.html">Travel</a></li>
+                            </ul>
+                        </li>
+                        
+                        <li class="menu-item" id="menu-review">
+                            <a href="review.html">
+                                <i class="fa-solid fa-star"></i>
+                                <span class="text">Review</span>
+                            </a>
+                            <ul class="sub-menu">
+                                <li><a href="review.html">Review</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content-area">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div style="max-width:1200px;margin:0 auto;padding:0 15px;position:relative;z-index:2;">
+                    <div style="font-size:1.2rem;font-weight:600;margin-bottom:1rem;display:inline-block;background-color:rgba(255,255,255,0.2);padding:0.5rem 1rem;border-radius:30px;">
+                        <i class="fas fa-building" style="margin-right:0.5rem;"></i>Kemberley Insurance Agents Co., Ltd.
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;align-items:center;margin:-0.5rem;">
+                        <div style="flex:1 1 500px;padding:0.5rem;">
+                            <h1 style="font-size:2.5rem;font-weight:bold;margin-bottom:1rem;">Global Travel Insurance</h1>
+                            <p style="font-size:1.25rem;margin-bottom:1.5rem;">Comprehensive protection for your journeys worldwide. Travel with peace of mind knowing you're covered for unexpected events.</p>
+                            <div style="margin-bottom:1.5rem;">
+                                <span style="background-color:rgba(255,255,255,0.2);border-radius:20px;padding:0.5rem 1rem;font-size:0.9rem;margin-right:0.5rem;margin-bottom:0.5rem;display:inline-block;">
+                                    <i class="fas fa-globe" style="margin-right:0.25rem;"></i> Worldwide Coverage
+                                </span>
+                                <span style="background-color:rgba(255,255,255,0.2);border-radius:20px;padding:0.5rem 1rem;font-size:0.9rem;margin-right:0.5rem;margin-bottom:0.5rem;display:inline-block;">
+                                    <i class="fas fa-clock" style="margin-right:0.25rem;"></i> 24/7 Support
+                                </span>
+                                <span style="background-color:rgba(255,255,255,0.2);border-radius:20px;padding:0.5rem 1rem;font-size:0.9rem;margin-right:0.5rem;margin-bottom:0.5rem;display:inline-block;">
+                                    <i class="fas fa-shield-alt" style="margin-right:0.25rem;"></i> Reliable Protection
+                                </span>
+                            </div>
+                        </div>
+                        <div style="flex:1 1 400px;padding:0.5rem;text-align:center;">
+                            <img src="https://cdn.pixabay.com/photo/2017/06/05/11/01/airport-2373727_1280.png" alt="Travel Insurance" style="max-width:100%;height:auto;max-height:300px;">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Insurance Selection Form -->
+            <section style="max-width:1200px;margin:0 auto 2rem;padding:0 15px;">
+                <div class="insurance-form">
+                    <h3>Get Your Travel Insurance Quote</h3>
+                    <form>
+                        <div style="display:flex;flex-wrap:wrap;margin:-0.75rem;">
+                            <div style="flex:1 1 300px;padding:0.75rem;">
+                                <label>Destination</label>
+                                <input type="text" placeholder="City/Province/Country/Region">
+                            </div>
+                            <div style="flex:1 1 300px;padding:0.75rem;">
+                                <label>Travel Dates</label>
+                                <div class="date-group">
+                                    <input type="date" value="2025-11-08">
+                                    <span>to</span>
+                                    <input type="date" value="2025-11-10">
+                                </div>
+                            </div>
+                            <div style="flex:1 1 300px;padding:0.75rem;">
+                                <label>Insurance Type</label>
+                                <select>
+                                    <option selected>Global Overseas Travel Insurance</option>
+                                    <option>Domestic Travel Insurance</option>
+                                    <option>Visa Application Insurance</option>
+                                    <option>Study Abroad Insurance</option>
+                                    <option>Cruise Travel Insurance</option>
+                                </select>
+                            </div>
+                            <div style="flex:1 1 300px;padding:0.75rem;">
+                                <label>Travelers</label>
+                                <div class="travelers-group">
+                                    <div class="traveler-input">
+                                        <span>Adults</span>
+                                        <input type="number" value="1" min="1">
+                                    </div>
+                                    <div class="traveler-input">
+                                        <span>Children (0-17)</span>
+                                        <input type="number" value="0" min="0">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="margin-top:1.5rem;">
+                            <button type="submit" class="btn-submit">Get Quote Now</button>
+                        </div>
+                    </form>
+                    <div class="disclaimer">
+                        <p><strong>Disclaimer:</strong> This information is for reference only. Please refer to the company notices, service manuals, policy documents, online coverage details, complete warranty responsibilities, and liability exclusions. For full details, please refer to the insurance policy terms and conditions.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Insurance Types -->
+            <section class="insurance-types">
+                <div style="max-width:1200px;margin:0 auto;padding:0 15px;">
+                    <h2 class="section-title">Comprehensive Coverage Options</h2>
+                    <div class="types-grid">
+                        <div class="type-card">
+                            <div class="type-card-inner">
+                                <div class="type-icon"><i class="fas fa-plane"></i></div>
+                                <h5>Domestic Travel</h5>
+                                <p>Insurance for travels within your country</p>
+                            </div>
+                        </div>
+                        <div class="type-card">
+                            <div class="type-card-inner">
+                                <div class="type-icon"><i class="fas fa-passport"></i></div>
+                                <h5>Overseas Travel</h5>
+                                <p>Comprehensive coverage for international trips</p>
+                            </div>
+                        </div>
+                        <div class="type-card">
+                            <div class="type-card-inner">
+                                <div class="type-icon"><i class="fas fa-stamp"></i></div>
+                                <h5>Visa Application</h5>
+                                <p>Specialized insurance for visa requirements</p>
+                            </div>
+                        </div>
+                        <div class="type-card">
+                            <div class="type-card-inner">
+                                <div class="type-icon"><i class="fas fa-heartbeat"></i></div>
+                                <h5>Accident & Health</h5>
+                                <p>Medical and accident protection</p>
+                            </div>
+                        </div>
+                        <div class="type-card">
+                            <div class="type-card-inner">
+                                <div class="type-icon"><i class="fas fa-graduation-cap"></i></div>
+                                <h5>Study Abroad</h5>
+                                <p>Insurance for students traveling overseas</p>
+                            </div>
+                        </div>
+                        <div class="type-card">
+                            <div class="type-card-inner">
+                                <div class="type-icon"><i class="fas fa-ship"></i></div>
+                                <h5>Cruise Travel</h5>
+                                <p>Specialized coverage for cruise vacations</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Key Features -->
+            <section style="max-width:1200px;margin:0 auto 3rem;padding:0 15px;">
+                <h2 class="section-title">Key Coverage Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-card-inner">
+                            <div class="feature-icon"><i class="fas fa-plane-departure"></i></div>
+                            <h5>Travel Delay Coverage</h5>
+                            <p>Compensation for flight delays and cancellations</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-card-inner">
+                            <div class="feature-icon"><i class="fas fa-suitcase"></i></div>
+                            <h5>Baggage Delay</h5>
+                            <p>Coverage for delayed or lost luggage</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-card-inner">
+                            <div class="feature-icon"><i class="fas fa-id-card"></i></div>
+                            <h5>Document Loss</h5>
+                            <p>Assistance with lost passports and documents</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-card-inner">
+                            <div class="feature-icon"><i class="fas fa-life-ring"></i></div>
+                            <h5>Global Rescue</h5>
+                            <p>24/7 emergency assistance worldwide</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-card-inner">
+                            <div class="feature-icon"><i class="fas fa-calendar-times"></i></div>
+                            <h5>Trip Cancellation</h5>
+                            <p>Coverage for prepaid trip costs</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-card-inner">
+                            <div class="feature-icon"><i class="fas fa-laptop"></i></div>
+                            <h5>Personal Property</h5>
+                            <p>Protection for personal belongings</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-card-inner">
+                            <div class="feature-icon"><i class="fas fa-user-md"></i></div>
+                            <h5>Medical Coverage</h5>
+                            <p>Emergency medical expenses abroad</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-card-inner">
+                            <div class="feature-icon"><i class="fas fa-balance-scale"></i></div>
+                            <h5>Personal Liability</h5>
+                            <p>Coverage for accidental damage to others</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Insurance Process -->
+            <section class="process-steps">
+                <div style="max-width:1200px;margin:0 auto;padding:0 15px;">
+                    <h2 class="section-title">4 Easy Steps to Get Insured</h2>
+                    <div class="steps-grid">
+                        <div class="step-card">
+                            <div class="step-card-inner">
+                                <div class="step-number">1</div>
+                                <h5>Filter Information</h5>
+                                <p>Enter your travel details and preferences</p>
+                            </div>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-card-inner">
+                                <div class="step-number">2</div>
+                                <h5>Select Insurance</h5>
+                                <p>Choose the plan that best fits your needs</p>
+                            </div>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-card-inner">
+                                <div class="step-number">3</div>
+                                <h5>Confirm & Pay</h5>
+                                <p>Review your selection and complete payment</p>
+                            </div>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-card-inner">
+                                <div class="step-number">4</div>
+                                <h5>Download Policy</h5>
+                                <p>Receive your electronic policy and terms</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Partners -->
+            <section style="max-width:1200px;margin:0 auto 3rem;padding:0 15px;">
+                <h2 class="section-title">Our Insurance Partners</h2>
+                <div class="partners-grid">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Ping_An_Insurance_Group.svg/2560px-Ping_An_Insurance_Group.svg.png" alt="Ping An Insurance" class="partner-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/AIG_logo.svg/1280px-AIG_logo.svg.png" alt="AIG" class="partner-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/AXA_logo.svg/2560px-AXA_logo.svg.png" alt="AXA" class="partner-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Allianz_Logo.svg/2560px-Allianz_Logo.svg.png" alt="Allianz" class="partner-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Huatai_Insurance_Group_logo.svg/2560px-Huatai_Insurance_Group_logo.svg.png" alt="Huatai Insurance" class="partner-logo">
+                </div>
+            </section>
+
+            <!-- FAQ Section -->
+            <section style="max-width:1200px;margin:0 auto 3rem;padding:0 15px;">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <div class="faq-section">
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>How to check policy and insurance terms?</span>
+                            <i class="fas fa-chevron-up"></i>
+                        </div>
+                        <div class="faq-answer" style="display:block;">
+                            <p>1) After successful payment, please go to "My Account" → "More Orders" → "Vacation Insurance Orders" to download the electronic policy and insurance terms.</p>
+                            <p>2) Specific coverage details and insurance limits can be found in the electronic policy and insurance terms. Electronic policies are legally valid.</p>
+                            <p>3) Electronic policies have the same legal effect as paper policies and can be used for visa applications after color printing.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>How to request an insurance invoice?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>You can request an insurance invoice through your account dashboard. Go to "My Policies" and select the "Request Invoice" option for your specific policy. Invoices are typically available within 1-2 business days.</p>
+                        </div>
+                    </div>
+                    <div class="faq-more">
+                        <a href="#">More FAQ</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <div style="max-width:1200px;margin:0 auto;padding:0 15px;">
+                    <div class="footer-links">
+                        <a href="index.html" class="footer-link"><i class="fas fa-hotel"></i> Hotels</a>
+                        <a href="domesticCarRental.html" class="footer-link"><i class="fas fa-car"></i> Car Rental</a>
+                        <a href="#" class="footer-link"><i class="fas fa-hot-tub"></i> Hot Spring</a>
+                        <a href="#" class="footer-link"><i class="fas fa-umbrella-beach"></i> Island</a>
+                        <a href="#" class="footer-link" style="color: var(--primary-color);">More >></a>
+                    </div>
+
+                    <div class="footer-grid">
+                        <div class="footer-container">
+                            <div class="footer-column">
+                                <h5>Popular Province</h5>
+                                <a href="#">Yunnan</a>
+                                <a href="#">Hainan</a>
+                                <a href="#">Tibet</a>
+                                <a href="#">Sichuan</a>
+                            </div>
+                            <div class="footer-column">
+                                <h5>Popular Cities</h5>
+                                <a href="#">Sanya</a>
+                                <a href="#">Chengdu</a>
+                                <a href="#">Kunming</a>
+                                <a href="#">Xi'an</a>
+                            </div>
+                            <div class="footer-column">
+                                <h5>Theme Travel</h5>
+                                <a href="#">Parent-Child</a>
+                                <a href="#">Honeymoon</a>
+                                <a href="#">Self-Drive</a>
+                                <a href="#">Cruise</a>
+                            </div>
+                            <div class="footer-column">
+                                <h5>Support</h5>
+                                <a href="#">How to Book</a>
+                                <a href="#">Payment</a>
+                                <a href="#">Safety</a>
+                                <a href="#">Contact</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="copyright">© 2025 <span>Kimberley</span> | All Rights Reserved</p>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Floating Utility Bar -->
+    <div class="floating-bar">
+        <a href="#top">
+            <i class="fas fa-chevron-up"></i> TOP
+        </a>
+        <a href="#">
+            <i class="fas fa-qrcode"></i> QR
+        </a>
+        <a href="#">
+            <i class="fas fa-headset"></i> Service
+        </a>
+    </div>
+
+    <script>
+        // Mobile menu
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileNav = document.getElementById('mobileNav');
+            const mobileNavClose = document.getElementById('mobileNavClose');
+            const mobileNavOverlay = document.getElementById('mobileNavOverlay');
+            
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    mobileNav.classList.add('active');
+                    mobileNavOverlay.style.display = 'block';
+                });
+            }
+            
+            if (mobileNavClose) {
+                mobileNavClose.addEventListener('click', function() {
+                    mobileNav.classList.remove('active');
+                    mobileNavOverlay.style.display = 'none';
+                });
+            }
+            
+            if (mobileNavOverlay) {
+                mobileNavOverlay.addEventListener('click', function() {
+                    mobileNav.classList.remove('active');
+                    mobileNavOverlay.style.display = 'none';
+                });
+            }
+
+            // Sidebar menu items - Fix navigation
+            const menuItems = document.querySelectorAll('.sidebar .menu-item > a');
+            menuItems.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // Allow normal navigation - don't prevent default
+                    const parent = this.closest('.menu-item');
+                    
+                    // Update active states
+                    document.querySelectorAll('.sidebar .menu-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    
+                    if (parent) {
+                        parent.classList.add('active');
+                    }
+                });
+            });
+
+            // Sub-menu links
+            const subMenuLinks = document.querySelectorAll('.sub-menu a');
+            subMenuLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // Allow normal navigation
+                    const parentMenu = this.closest('.menu-item');
+                    
+                    // Update active states
+                    document.querySelectorAll('.sidebar .menu-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    
+                    if (parentMenu) {
+                        parentMenu.classList.add('active');
+                    }
+                    
+                    // Remove active class from other sub-menu links
+                    document.querySelectorAll('.sub-menu a').forEach(l => {
+                        l.classList.remove('active');
+                    });
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                });
+            });
+
+            // Theme toggle
+            const themeSwitch = document.getElementById('theme-switch');
+            const body = document.body;
+
+            function loadTheme() {
+                const savedTheme = localStorage.getItem('theme') || 'light';
+                if (savedTheme === 'dark') {
+                    body.classList.add('dark-theme');
+                    if (themeSwitch) themeSwitch.checked = true;
+                } else {
+                    body.classList.remove('dark-theme');
+                    if (themeSwitch) themeSwitch.checked = false;
+                }
+            }
+
+            function toggleTheme() {
+                body.classList.toggle('dark-theme');
+                if (body.classList.contains('dark-theme')) {
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    localStorage.setItem('theme', 'light');
+                }
+            }
+
+            if (themeSwitch) {
+                themeSwitch.addEventListener('change', toggleTheme);
+            }
+            loadTheme();
+
+            // FAQ Toggle
+            window.toggleFAQ = function(element) {
+                const answer = element.nextElementSibling;
+                const icon = element.querySelector('i');
+                
+                if (answer.style.display === 'none' || answer.style.display === '') {
+                    answer.style.display = 'block';
+                    icon.classList.remove('fa-chevron-down');
+                    icon.classList.add('fa-chevron-up');
+                } else {
+                    answer.style.display = 'none';
+                    icon.classList.remove('fa-chevron-up');
+                    icon.classList.add('fa-chevron-down');
+                }
+            };
+
+            // Smooth scroll for TOP
+            const topBtn = document.querySelector('.floating-bar a[href="#top"]');
+            if (topBtn) {
+                topBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+
+            // Form submit
+            const forms = document.querySelectorAll('form');
+            forms.forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Quote request submitted!');
+                });
+            });
+
+            // Card clicks
+            const typeCards = document.querySelectorAll('.type-card-inner');
+            typeCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const title = this.querySelector('h5').textContent;
+                    alert(`Viewing: ${title}`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

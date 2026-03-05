@@ -1,0 +1,3170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kimberley Travel & Tour | Flights - Status</title>
+    <link rel="icon" type="image/png" href="img/kimberley.jpg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="domesticAirfareStyle.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<style>
+    :root {
+        --primary-color: #00b894;
+        --primary-dark: #009e80;
+        --primary-light: #00d9b3;
+        --bg-light: #f5f5f5;
+        --bg-dark: #121212;
+        --card-light: #ffffff;
+        --card-dark: #1e1e1e;
+        --text-light: #333333;
+        --text-dark: #e0e0e0;
+        --border-light: #eeeeee;
+        --border-dark: #333333;
+        --accent-light: #ff6600;
+        --accent-dark: #ff9966;
+        --shadow-light: rgba(0,0,0,0.1);
+        --shadow-dark: rgba(0,0,0,0.3);
+    }
+
+    .m-bottom {
+        display: none;
+    }
+
+    @media (max-width:768px) {
+        body, html {
+            overflow-x: hidden;
+            padding-top: 0px !important;
+        }
+        .sidebar, .main-header {
+            display:none !important;
+        }
+        .main-content {
+            padding-top:0px !important;
+            padding-bottom:80px !important;
+        }
+        .m-header {
+            position:fixed !important;
+            top:0;
+            left:0;
+            width:100vw;
+            height:60px;
+            background:var(--card-light);
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:0 15px;
+            z-index:999999;
+            box-shadow:0 2px 8px rgba(0,0,0,0.15);
+        }
+        .m-left {
+            display:flex;
+            align-items:center;
+            gap:10px;
+        }
+        .m-left img {
+            width:36px;
+            height:36px;
+            border-radius:50%;
+        }
+        .m-right {
+            display:flex;
+            gap:20px;
+            font-size:20px;
+            color:var(--primary-color);
+            align-items:center;
+        }
+        .m-bottom {
+            position:fixed !important;
+            bottom:0;
+            left:0;
+            width:100vw;
+            height:65px;
+            background:#fff;
+            border-top:1px solid #ddd;
+            display:flex;
+            justify-content:space-around;
+            align-items:center;
+            z-index:999999;
+        }
+        .m-item {
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            font-size:12px;
+            color:#666;
+        }
+        .m-item i {
+            font-size:18px;
+            margin-bottom:3px;
+        }
+        .m-item.active {
+            color:var(--primary-color);
+            font-weight:600;
+        }
+    }
+
+    .m-header, #mToggle {
+        display: none;
+    }
+
+    @media (max-width: 1024px) {
+        .m-header, #mToggle {
+            display: flex;
+        }
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        background: #ffffff;
+        min-height: 100vh;
+        color: #333;
+        max-width: 1200px;
+    }
+
+    .main-container {
+        width: 100%;
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: 0;
+        background: #ffffff;
+        box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+
+    .info-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #f8f9fa;
+        padding: 6px 20px;
+        border-radius: 8px;
+        font-family: Arial, sans-serif;
+        font-size: 12px;
+        color: #666;
+        margin-top: 20px;
+        width: 100%;
+    }
+
+    .info-item {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-decoration: none;
+        color: #474646;
+        transition: color 0.3s;
+        cursor: pointer;
+    }
+
+    .divider {
+        width: 1px;
+        background-color: #ccc;
+        height: 24px;
+        margin: 0 10px;
+    }
+
+    .info-item:hover {
+        color: #419996;
+    }
+
+    .info-item .number {
+        font-size: 13px;
+        color: #333;
+    }
+
+    .search-wrapper {
+        width: 100%;
+        margin: auto;
+        display: flex;
+        position: relative;
+        max-width: 100%;
+    }
+
+    .search-wrapper input {
+        flex: 1;
+        padding: 14px 16px;
+        font-size: 14px;
+        border: 1px solid #dcdfe6;
+        border-right: none;
+        border-radius: 8px 0 0 8px;
+        outline: none;
+        width: 100%;
+    }
+
+    .search-wrapper input:focus {
+        border-color: #419996;
+    }
+
+    .search-wrapper button {
+        width: 120px;
+        background: #7cccd6;
+        color: #fff;
+        border: none;
+        font-size: 14px;
+        cursor: pointer;
+        border-radius: 0 8px 8px 0;
+    }
+
+    .search-results {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(0,0,0,.08);
+        display: none;
+        z-index: 999;
+        max-width: 100%;
+    }
+
+    .search-results div {
+        padding: 12px 16px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .search-results div:hover {
+        background: #f5f7fa;
+    }
+
+    /* Menu Wrapper - MAIN CONTENT ကိုပဲ ချဲ့ထားတယ် */
+    .menu-wrapper {
+        display: flex;
+        margin: 30px 0 50px 0;
+        background: #fff;
+        border-radius: 10px;
+        border: 2px solid #b2bebf;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        overflow: hidden;
+        width: 100%;  /* 100% ချဲ့လိုက်တယ် */
+        max-width: 100%;
+    }
+
+    .menu-left {
+        flex: 0 0 150px;
+        max-width: 150px;
+    }
+
+    .lmenu-item {
+        padding: 18px 20px;
+        cursor: pointer;
+        color: #181818;
+    }
+
+    .lmenu-item.active {
+        background: #f0f6ff;
+        color: #44a1b6;
+        font-weight: 600;
+    }
+
+    .lmenu-image.hidden {
+        opacity: 0;
+        transform: translateY(-20px);
+        pointer-events: none;
+    }
+
+    .menu-right {
+        padding: 20px;
+        position: relative;
+        flex: 1 1 0%;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .menu-image {
+        aspect-ratio: 16 / 9;
+        height: auto;
+        display: block;
+        position: relative;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+        width: 100%;
+    }
+
+    .menu-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .submenu {
+        display: none;
+        height: 320px;
+        overflow-y: auto;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+    }
+
+    .submenu.active {
+        display: block;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .submenu h4 {
+        color: #011c1b;
+        padding-top: 20px;
+        padding-left: 10px;
+    }
+
+    .submenu span {
+        display: inline-block;
+        margin: 6px 10px 6px 0;
+        font-size: 13px;
+        cursor: pointer;
+        color: #555;
+        height: 320px;
+        padding-left: 10px;
+    }
+
+    .submenu span:hover {
+        color: #44a1b6;
+    }
+
+    .hidden {
+        display: none !important;
+    }
+
+    .carousel-wrapper {
+        position: relative;
+        margin-top: 20px;
+        display: block;
+        overflow-x: auto;
+        padding-bottom: 12px;
+        width: 100%;
+    }
+
+    .carousel {
+        overflow: visible;
+        width: 100%;
+    }
+
+    .carousel-track {
+        display: flex;
+        gap: 15px;
+        transition: transform 0.3s ease;
+        flex-wrap: nowrap;
+        width: 100%;
+    }
+
+    .card {
+        flex: 0 0 calc((100% - 30px) / 3);
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        text-align: center;
+        flex-shrink: 0;
+        border: 2px solid #b2bebf;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        position: relative;
+    }
+
+    .card img {
+        width: 100%;
+        height: 120px;
+        object-fit: cover;
+    }
+
+    .card .badge {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        background: #ff5a5f;
+        color: #fff;
+        padding: 2px 6px;
+        font-size: 0.7rem;
+        border-radius: 4px;
+    }
+
+    .card p {
+        margin: 10px 0;
+    }
+
+    .menu-image.hidden,
+    .carousel-wrapper.hidden {
+        opacity: 0;
+        transform: translateY(-20px);
+        pointer-events: none;
+        display: block !important;
+    }
+
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .section-header h2 {
+        font-size: 20px;
+        margin: 0;
+    }
+
+    .subtitle {
+        font-size: 13px;
+        color: #999;
+    }
+
+    .subtitle a {
+        color: #409eff;
+        text-decoration: none;
+    }
+
+    .headline-link {
+        margin-left: auto;
+        font-size: 14px;
+        color: #409eff;
+        text-decoration: none;
+    }
+
+    /* Travel Section - MAIN CONTENT ကိုပဲ ချဲ့ထားတယ် */
+    .travel-section {
+        padding-left: 20px;
+        margin: 50px 0 50px 0;
+        padding-top: 10px;
+        padding-right: 20px;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        overflow: hidden;
+        width: 100%;  /* 100% ချဲ့လိုက်တယ် */
+        max-width: 100%;
+    }
+
+    .travel-card {
+        display: flex;
+        position: relative;
+        padding-top: 20px;
+        border-top: 1px solid #eee;
+        overflow: hidden;
+        width: 100%;
+    }
+
+    .travel-image {
+        flex: 0 0 260px;
+        max-width: 260px;
+    }
+
+    .travel-image img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        border-radius: 6px;
+    }
+
+    .travel-content {
+        flex: 1;
+        padding-left: 20px;
+    }
+
+    .travel-content h3 {
+        font-size: 18px;
+        margin: 0 0 10px;
+    }
+
+    .author {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 10px;
+    }
+
+    .author img {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+    }
+
+    .description {
+        font-size: 15px;
+        color: #555;
+        margin-bottom: 16px;
+        max-width: 100%;
+    }
+
+    .travel-stats {
+        font-size: 14px;
+        color: #999;
+        display: flex;
+        gap: 24px;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .stat {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .stat.rating .score {
+        background: #2ecc71;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 2px 6px;
+        border-radius: 4px;
+    }
+
+    .stat.rating .stars {
+        font-size: 13px;
+        color: #f5a623;
+        letter-spacing: -1px;
+    }
+
+    .stat .icon {
+        font-size: 15px;
+        opacity: 0.8;
+    }
+
+    .badges {
+        position: absolute;
+        right: 0;
+        top: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .badge {
+        padding: 5px 10px;
+        font-size: 12px;
+        border-radius: 14px;
+        color: #fff;
+        text-align: center;
+    }
+
+    .badge.green {
+        background: #2ecc71;
+    }
+
+    .badge.orange {
+        background: #f39c12;
+    }
+
+    body.dark-theme {
+        background: #0f1115;
+        color: #e5e7eb;
+    }
+
+    body.dark-theme .main-container {
+        background: #141824;
+    }
+
+    body.dark-theme .search-wrapper input {
+        background: #0f1115;
+        color: #e5e7eb;
+        border: 1px solid #2a2f3a;
+    }
+
+    body.dark-theme .search-wrapper input::placeholder {
+        color: #9aa4b2;
+    }
+
+    body.dark-theme .search-wrapper input:focus {
+        border-color: #58b4b1;
+    }
+
+    body.dark-theme .search-wrapper button {
+        background: #58b4b1;
+        color: #081c1b;
+    }
+
+    body.dark-theme .search-results {
+        background: #181b22;
+        border: 1px solid #2a2f3a;
+    }
+
+    body.dark-theme .search-results div {
+        color: #e5e7eb;
+    }
+
+    body.dark-theme .search-results div:hover {
+        background: #232735;
+    }
+
+    body.dark-theme .menu-wrapper,
+    body.dark-theme .menu-left,
+    body.dark-theme .menu-right,
+    body.dark-theme .card,
+    body.dark-theme .submenu,
+    body.dark-theme .search-wrapper,
+    body.dark-theme .carousel-wrapper {
+        background: #141824;
+        color: #e5e7eb;
+    }
+
+    body.dark-theme .carousel-wrapper::-webkit-scrollbar {
+        height: 8px;
+    }
+
+    body.dark-theme .carousel-wrapper::-webkit-scrollbar-track {
+        background: #1a1f2b;
+        border-radius: 10px;
+    }
+
+    body.dark-theme .carousel-wrapper::-webkit-scrollbar-thumb {
+        background: #3a4152;
+        border-radius: 10px;
+    }
+
+    body.dark-theme .carousel-wrapper::-webkit-scrollbar-thumb:hover {
+        background: #58b4b1;
+    }
+
+    body.dark-theme .menu-left {
+        border-right: 1px solid #2a2f3a;
+    }
+
+    body.dark-theme .lmenu-item {
+        color: #cfd6e4;
+    }
+
+    body.dark-theme .lmenu-item.active {
+        background: #1f2433;
+        color: #58b4b1;
+    }
+
+    body.dark-theme .submenu h4 {
+        color: #ffffff;
+    }
+
+    body.dark-theme .submenu span {
+        color: #b6c0d1;
+    }
+
+    body.dark-theme .submenu span:hover {
+        color: #58b4b1;
+    }
+
+    body.dark-theme .card {
+        box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+
+    body.dark-theme .card p {
+        color: #d1d5db;
+    }
+
+    body.dark-theme .arrow {
+        background: rgba(0,0,0,0.8);
+    }
+
+    body.dark-theme img {
+        filter: brightness(0.88);
+    }
+
+    body.dark-theme .travel-section {
+        background: #121212;
+        color: #e5e5e5;
+    }
+
+    body.dark-theme .section-header h2 {
+        color: #ffffff;
+    }
+
+    body.dark-theme .subtitle {
+        color: #aaaaaa;
+    }
+
+    body.dark-theme .subtitle a,
+    body.dark-theme .headline-link {
+        color: #4ea1ff;
+    }
+
+    body.dark-theme .travel-card {
+        border-top: 1px solid #2a2a2a;
+    }
+
+    body.dark-theme .travel-content h3 {
+        color: #ffffff;
+    }
+
+    body.dark-theme .author span {
+        color: #b0b0b0;
+    }
+
+    body.dark-theme .description {
+        color: #cfcfcf;
+    }
+
+    body.dark-theme .travel-stats {
+        color: #9ca3af;
+    }
+
+    body.dark-theme .stat.rating .score {
+        background: #22c55e;
+    }
+
+    body.dark-theme .stat.rating .stars {
+        color: #fbbf24;
+    }
+
+    body.dark-theme .badge.green {
+        background: #1f8f5f;
+    }
+
+    body.dark-theme .badge.orange {
+        background: #b86a16;
+    }
+
+    body.dark-theme .travel-image img {
+        filter: brightness(0.85);
+    }
+
+    .travel-card {
+        cursor: pointer;
+        transition: background .25s ease, transform .25s ease;
+    }
+
+    body.dark-theme .travel-card:hover {
+        background: #1a1a1a;
+        transform: translateY(-2px);
+    }
+
+    .travel-link {
+        display: block;
+        text-decoration: none;
+        color: inherit;
+        margin-bottom: 24px;
+    }
+
+    .travel-card:hover {
+        background: rgba(30, 128, 255, 0.04);
+        transform: translateY(-2px);
+    }
+
+    body.dark-theme .travel-card:hover {
+        background: #1a1a1a;
+    }
+
+    .pagination {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin: 30px 0;
+    }
+
+    .pagination button {
+        padding: 6px 12px;
+        border: 1px solid #ddd;
+        background: #fff;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+
+    .pagination button.active {
+        background: #58b4b1;
+        color: #fff;
+        border-color: #58b4b1;
+        font-size: 12px;
+    }
+
+    .pagination button:hover {
+        background: #f0f0f0;
+    }
+
+    @media screen and (max-width: 1024px) {
+        .main-container,
+        .menu-wrapper,
+        .travel-section,
+        .search-wrapper {
+            margin-left: 0;
+            margin-right: 0;
+            width: 100%;
+        }
+        .menu-wrapper {
+            flex-direction: column;
+        }
+        .menu-left {
+            flex: 1 1 100%;
+            max-width: 100%;
+            display: flex;
+            overflow-x: auto;
+            border-right: none;
+            border-bottom: 1px solid #ddd;
+        }
+        .travel-card {
+            flex-direction: column;
+        }
+        .travel-image {
+            max-width: 100%;
+        }
+        .badges {
+            flex-direction: row;
+        }
+    }
+
+    @media screen and (max-width: 768px) {
+        .search-wrapper {
+            flex-direction: column;
+            gap: 5px;
+        }
+        .search-wrapper input,
+        .search-wrapper button {
+            width: 100%;
+            border-radius: 8px;
+        }
+        .carousel-track {
+            gap: 10px;
+        }
+        .card {
+            flex: 0 0 160px;
+        }
+    }
+
+    @media screen and (max-width: 480px) {
+        .travel-section {
+            padding: 15px;
+        }
+        .travel-content h3 {
+            font-size: 16px;
+        }
+        .carousel-track {
+            gap: 8px;
+        }
+        .card {
+            flex: 0 0 140px;
+        }
+        .badges {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+
+    body.dark-theme .info-bar {
+        background-color: #1e1e1e;
+        color: #eee;
+    }
+
+    body.dark-theme .info-item {
+        color: #eee;
+    }
+
+    body.dark-theme .info-item:hover {
+        color: #1effda;
+    }
+
+    body.dark-theme .info-item .number {
+        color: #fff;
+    }
+
+    body.dark-theme .info-item .label {
+        color: #aaa;
+    }
+
+    body.dark-theme .info-item .arrow {
+        color: #888;
+    }
+
+    body.dark-theme .divider {
+        background-color: #444;
+    }
+
+    @media screen and (max-width: 600px) {
+        .info-bar {
+            flex-direction: column;
+            padding: 10px 12px;
+            gap: 12px;
+        }
+        .info-item {
+            flex-direction: row;
+            justify-content: flex-start;
+            width: 100%;
+        }
+        .info-item .number {
+            font-size: 13px;
+        }
+        .info-item .label {
+            font-size: 12px;
+        }
+        .info-item .arrow {
+            font-size: 12px;
+        }
+        .divider {
+            display: none;
+        }
+    }
+
+    .travel-container {
+        max-width: 1200px;
+        margin: auto;
+        margin-top: 50px;
+        width: 100%;
+    }
+
+    .travel-section1 {
+        margin-bottom: 35px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #badbe7;
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .section-header h3 {
+        font-size: 14px;
+        color: #000000;
+    }
+
+    .more {
+        font-size: 13px;
+        text-decoration: none;
+        color: #44a1b6;
+        transition: 0.3s;
+    }
+
+    .more:hover {
+        color: #44a1b6;
+    }
+
+    .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px 18px;
+    }
+
+    .links a {
+        text-decoration: none;
+        font-size: 12px;
+        color: #9ca3af;
+        transition: 0.3s;
+    }
+
+    .links a:hover {
+        color: #ffffff;
+    }
+
+    @media (max-width: 768px) {
+        body {
+            padding: 20px;
+        }
+        .links {
+            gap: 10px 14px;
+        }
+        .links a {
+            font-size: 12px;
+        }
+    }
+
+    body.dark-theme .travel-container {
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    body.dark-theme .travel-section1 {
+        margin-bottom: 35px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #1f2937;
+    }
+
+    body.dark-theme .section-header h3 {
+        font-size: 14px;
+        color: #f8fafc;
+    }
+
+    body.dark-theme .more {
+        font-size: 13px;
+        text-decoration: none;
+        color: #38bdf8;
+        transition: 0.3s ease;
+    }
+
+    body.dark-theme .more:hover {
+        color: #0ea5e9;
+    }
+
+    body.dark-theme .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px 18px;
+    }
+
+    body.dark-theme .links a {
+        text-decoration: none;
+        font-size: 12px;
+        color: #94a3b8;
+        transition: 0.3s ease;
+    }
+
+    body.dark-theme .links a:hover {
+        color: #38bdf8;
+    }
+
+    @media (max-width: 768px) {
+        body.dark-theme {
+            padding: 20px;
+        }
+        body.dark-theme .links {
+            gap: 10px 14px;
+        }
+        body.dark-theme .links a {
+            font-size: 12px;
+        }
+    }
+
+    .footer-bottom-section {
+        width: 100%;
+        background-color: #f5f5f5;
+        padding: 20px 0 30px 0;
+        font-family: Arial, sans-serif;
+    }
+
+    .bottom-divider {
+        border: none;
+        border-top: 1px solid #ddd;
+        margin: 0 auto 20px auto;
+        width: 80%;
+    }
+
+    .copyright-info {
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+        line-height: 1.8;
+        margin: 10px 0;
+    }
+
+    .authority-info {
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+        line-height: 1.8;
+        margin: 10px 0;
+    }
+
+    .authority-icon {
+        font-size: 12px;
+        margin-right: 3px;
+    }
+
+    .info-link {
+        color: #0066c0;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .info-link:hover {
+        color: #c45500;
+        text-decoration: underline;
+    }
+
+    .report-info {
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+        line-height: 1.8;
+        margin: 10px 0;
+    }
+
+    .hotline {
+        color: #333;
+        font-weight: bold;
+    }
+
+    .commitment-link {
+        display: inline-block;
+        margin-top: 5px;
+    }
+
+    .certificate-logos {
+        margin-left: 20%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 15px;
+        margin-top: 25px;
+    }
+
+    .logo-placeholder {
+        width: 60px;
+        height: 40px;
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
+        border: 1px solid #e0e0e0;
+        border-radius: 4px;
+        transition: transform 0.3s ease;
+    }
+
+    .logo-placeholder:hover {
+        transform: scale(1.1);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    @media screen and (max-width: 1200px) {
+        .certificate-logos {
+            margin-left: 10%;
+            justify-content: center;
+        }
+    }
+
+    @media screen and (max-width: 768px) {
+        .bottom-divider {
+            width: 95%;
+        }
+        .certificate-logos {
+            margin-left: 0;
+            justify-content: center;
+            gap: 10px;
+        }
+        .logo-placeholder {
+            width: 50px;
+            height: 35px;
+        }
+        .copyright-info, 
+        .authority-info, 
+        .report-info {
+            font-size: 11px;
+            padding: 0 10px;
+        }
+    }
+
+    @media screen and (max-width: 480px) {
+        .certificate-logos {
+            gap: 8px;
+        }
+        .logo-placeholder {
+            width: 45px;
+            height: 30px;
+        }
+        .info-link {
+            display: inline-block;
+            margin: 2px 0;
+        }
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .footer-bottom-section {
+            background-color: #2d2d2d;
+        }
+        .bottom-divider {
+            border-top-color: #444;
+        }
+        .copyright-info,
+        .authority-info,
+        .report-info {
+            color: #999;
+        }
+        .info-link {
+            color: #88b8e8;
+        }
+        .info-link:hover {
+            color: #ffb47b;
+        }
+        .hotline {
+            color: #ccc;
+        }
+        .logo-placeholder {
+            border-color: #444;
+            opacity: 0.8;
+        }
+    }
+</style>
+
+<body class="has-mobile-ui">
+    <!-- ===== Mobile Top Header (Mobile Only) ===== -->
+    <div class="m-header">
+        <div class="m-left">
+            <img src="img/kimberley.jpg">
+            <span>Kimberley Travel & Tour</span>
+        </div>
+        <div class="m-right">
+            <i class="fa-solid fa-heart"></i>
+            <div id="mToggle"><i class="fas fa-moon"></i></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Sidebar (Always Expanded) -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-content">
+                <nav>
+                    <ul>
+                        <li class="menu-item " data-menu="hotel">
+                            <a href="#">
+                                <i class="fa-solid fa-hotel"></i>
+                                <span class="text">Hotel</span>
+                            </a>
+                            <ul class="sub-menu">
+                                <li><a href="index.html">Domestic hotels</a></li>
+                                <li><a href="Overseashote.html">Overseas Hotels</a></li>
+                            </ul>
+                        </li>
+                        <li class="menu-item active" data-menu="flight">
+                            <a href="#">
+                                <i class="fa-solid fa-plane"></i>
+                                <span class="text">Airfare</span>
+                            </a>
+                            <ul class="sub-menu">
+                                <li><a href="domesticAirfare.html ">Domestic/International,Hong Kong,Macao and Taiwan</a></li>
+                                <li><a href="mapAirfare.html">Discounted airfares</a></li>
+                                <li><a href="flightStatusAirfare.html">Flight status</a></li>
+                                <li><a href="Check-in-and-seat-selection.html">Check-in and seat selection</a></li>
+                                <li><a href="refund&rescheduling.html">Refund and rescheduling</a></li>
+                                <li><a href="Reimbursementvouchers.html">Reimbursement vouchers</a></li>
+                                <li><a href="guideAirfare.html">Airport Guide</a></li>
+                                <li><a href="customizedAirfare.html">Customized charter flights</a></li>
+                            </ul>
+                        </li>
+                        <li class="menu-item" data-menu="travels">
+                            <a href="#">
+                                <i class="fa-solid fa-flag"></i>
+                                <span class="text">Travel</span>
+                            </a>
+                            <ul class="sub-menu">
+                                <li><a href="1.Travel-page.html">Tourism Homepage</a></li>
+                                <li><a href="2.Travelling-with-group.html">Group tour</a></li>
+                                <li><a href="3.Private-group.html">Private tour</a></li>
+                                <li><a href="4.Free-walking.html">Independent travel</a></li>
+                                <li><a href="5.Cruise-line.html">Cruise ship</a></li>
+                                <li><a href="6.Day-trip.html">Day trip</a></li>
+                                <li><a href="7.Customized-tourism.html">Customized travel</a></li>
+                                <li><a href="8.Surrounding.html">Local tours</a></li>
+                                <li><a href="9.Heigh-end-tour.html">High-end travel</a></li>
+                                <li><a href="10.Theme-tour.html">Theme Tour</a></li>
+                                <li><a href="11.Study-tour.html">Study Abroad</a></li>
+                                <li><a href="12.Visa.html">Visa</a></li>
+                                <li><a href="13.insures.html">Insurance</a></li>
+                                <li><a href="14.Bussiness-club-award.html">Coporate MICE</a></li>
+                                <li><a href="15.Destination.html">Destination</a></li>
+                            </ul>
+                        </li>
+                        <li class="menu-item" data-menu="tickets">
+                            <a href="#">
+                                <i class="fa-solid fa-ticket"></i>
+                                <span class="text">Tickets & Events</span>
+                            </a>
+                            <ul class="sub-menu">
+                                <li><a href="#">Event Tickets</a></li>
+                                <li><a href="#">Concert Tickets</a></li>
+                                <li><a href="#">Sports Tickets</a></li>
+                            </ul>
+                        </li>
+                        <li class="menu-item" data-menu="Bus&Boat">
+                            <a href="#">
+                                <i class="fa-solid fa-bus"></i>
+                                <span class="text">Bus and boat tickets</span>
+                            </a>
+                            <ul class="sub-menu">
+                                <li><a href="busTicket.html">Bus ticket</a></li>
+                                <li><a href="boatTicket.html">Boat ticket</a></li>
+                            </ul>
+                        </li>
+                        <li class="menu-item" data-menu="Car">
+                            <a href="#">
+                                <i class="fa-solid fa-car"></i>
+                                <span class="text">Car</span>
+                            </a>
+                            <ul class="sub-menu">
+                                <li><a href="domesticCarRental.html">Domestic car rental</a></li>
+                                <li><a href="overseaCaarRental.html">Overseas car rental</a></li>
+                                <li><a href="airportpickup.html">Airport pick-up and drop-off station</a></li>
+                                <li><a href="dailyCarRental.html">Daily car rental</a></li>
+                            </ul>
+                        </li>
+                        <li class="menu-item" data-menu="Guide">
+                            <a href="guide.html">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                                <span class="text">Guide</span>
+                            </a>
+                            <ul class="sub-menu">
+                                <li><a href="guide.html">Guide</a></li>
+                                <li><a href="travel.html">Travel</a></li>
+                            </ul>
+                        </li>
+                        <li class="menu-item" data-menu="Review">
+                                <a href="review.html">
+                                    <i class="fa-solid fa-star"></i>
+                                    <span class="text">Review</span>
+                                </a>
+                                <ul class="sub-menu">
+                                <li><a href="review.html">Review</a></li>
+                            </ul>
+                            </li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-content">
+                    <div class="logo-section">
+                        <img class="logo" src="img/kimberley.jpg" alt="Kimberley Travel & Tour">
+                        <span class="website-name">Kimberley Travel & Tour</span>
+                    </div>
+
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search for anything related to travel">
+                        <button type="button"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </div>
+
+                    <nav class="header-nav">
+                        <a href="#">Log in</a><span>|</span>
+                        <a href="#">Register</a><span>|</span>
+
+                        <div class="dropdown-container" id="myOrdersDropdown">
+                            <a href="#" class="dropdown-toggle">My Orders <i class="fa-solid fa-caret-down"></i></a>
+                            <div class="dropdown-menu order-dropdown-menu">
+                                <a href="#"><i class="fa-solid fa-plane"></i> Flight tickets and related orders</a>
+                                <a href="#"><i class="fa-solid fa-hotel"></i> Hotel bookings</a>
+                                <a href="#"><i class="fa-solid fa-map-location-dot"></i> Travel orders</a>
+                                <a href="#"><i class="fa-solid fa-train"></i> Train ticket orders</a>
+                                <a href="#"><i class="fa-solid fa-list-ul"></i> All orders</a>
+                                <hr>
+                                <a href="#"><i class="fa-solid fa-mobile-screen-button"></i> Check orders via phone</a>
+                            </div>
+                        </div>
+
+                        <span>|</span>
+
+                        <div class="dropdown-container" id="contactCustomerServiceDropdown">
+                            <a href="#" class="dropdown-toggle">Contact customer service <i class="fa-solid fa-caret-down"></i></a>
+                            <div class="dropdown-menu contact-dropdown-menu">
+                                <a href="#" class="customer-center">Visit Customer Center ></a>
+                                <hr>
+                                <p>Domestic: 95010 / 400-830-6666</p>
+                                <p>HK: +852-3008-3295</p>
+                                <p>Macao: +86-21 3406-4888</p>
+                                <p>Taiwan: +86-21 3406-4888</p>
+                                <p>Other regions: +86-21 3406-4888</p>
+                            </div>
+                        </div>
+
+                        <a href="#" class="icon-link"><i class="fa-solid fa-phone"></i></a>
+                        <a href="#" class="icon-link"><i class="fa-solid fa-heart"></i></a>
+                        
+                        <div class="theme-toggle" id="theme-toggle">
+                            <input type="checkbox" id="theme-switch" class="theme-switch-checkbox">
+                            <label for="theme-switch" class="theme-switch-label">
+                                <span class="theme-switch-inner"></span>
+                                <span class="theme-switch-slider"></span>
+                            </label>
+                        </div>
+                    </nav>
+                </div>
+            </header>
+
+            <div class="mobile-menu-component">
+                <div class="m-scroll-wrapper">
+                    <div class="m-menu-box" onclick="syncWithSidebar('hotel', this)">
+                        <i class="fa-solid fa-hotel"></i>
+                        <span>Hotels</span>
+                    </div>
+                    <div class="m-menu-box" onclick="syncWithSidebar('flight', this)">
+                        <i class="fa-solid fa-plane"></i>
+                        <span>Flights</span>
+                    </div>
+                    <div class="m-menu-box" onclick="syncWithSidebar('travels', this)">
+                        <i class="fa-solid fa-flag"></i>
+                        <span>Travel</span>
+                    </div>
+                    <div class="m-menu-box" onclick="syncWithSidebar('tickets', this)">
+                        <i class="fa-solid fa-ticket"></i>
+                        <span>Tickets</span>
+                    </div>
+                    <div class="m-menu-box" onclick="syncWithSidebar('Bus&Boat', this)">
+                        <i class="fa-solid fa-bus"></i>
+                        <span>Bus & Boat</span>
+                    </div>
+                    <div class="m-menu-box" onclick="syncWithSidebar('Car', this)">
+                        <i class="fa-solid fa-car"></i>
+                        <span>Car</span>
+                    </div>
+                    <div class="m-menu-box active" onclick="syncWithSidebar('Guide', this)">
+                        <i class="fa-solid fa-map"></i>
+                        <span>Guide</span>
+                    </div>
+                </div>
+                <div id="subMenuArea" class="m-submenu-container"></div>
+            </div>
+
+        <!-- Main Content Area -->
+        <div class="main-content-wrapper">
+           
+
+
+            <div id="flight-booking-form-container">
+
+                <div class="tab-bar">
+                    <div class="tab active" data-tab="domestic"><a href="domesticAirfare.html" style="color: #333; text-decoration: none;">Domestic</a>
+                    </div>
+                    <div class="tab"><a href="#" style="color: white; text-decoration: none;">Discounted airfares</a></div>
+                    <div class="tab"><a href="flightStatusAirfare.html" style="color: white; text-decoration: none;">Flight status</a></div>
+                    <!--<div class="tab"><a href="#" style="color: white; text-decoration: none;">Online seat selection</a></div>-->
+                    <div class="tab"><a href="#" style="color: white; text-decoration: none;">Refund</a></div>
+                    <div class="tab tab6"><a href="#" style="color: white; text-decoration: none;">More services</a></div>
+                </div>
+                <div class="trip-type-group">
+                    <label>
+                        <input type="radio" name="tripType" value="oneWay"> One Way
+                    </label>
+                    <label>
+                        <input type="radio" name="tripType" value="roundTrip" checked> Round Trip
+                    </label>
+                    <label>
+                        <input type="radio" name="tripType" value="multiPass"> Multi-pass (including gap passes) (?)
+                    </label>
+
+                    <div class="form-group"
+                      >
+                        <label for="cabin-class-select" style="position: absolute; top: 5px; left: 15px;">Cabin
+                            Class</label>
+                        <select id="cabin-class-select" class="input-display"
+                            style="padding-top: 10px; border: gray; background: none; cursor: pointer;">
+                            <option value="economy">Eco</option>
+<option value="business">Biz</option>
+<option value="first">First</option>
+<option value="premium_economy">Premium Eco</option>
+                        </select>
+                    </div>
+                </div>
+
+
+                <div class="form-controls">
+
+                    <div class="form-group" id="departure-group">
+                        <label for="departure-input">Departure point</label>
+                        <input type="text" class="input-display" id="departure-input" placeholder="Shanghai (SHA)"
+                            readonly>
+                    </div>
+
+                    <div class="form-group" id="destination-group">
+                        <label for="destination-input">Destination</label>
+                        <input type="text" class="input-display" id="destination-input" placeholder="Beijing (BJS)"
+                            readonly>
+                    </div>
+
+                    <div class="form-group date-group">
+                        <label for="departure-date">Departure Date</label>
+                        <input type="text" class="input-display flatpickr-input" id="departure-date"
+                            placeholder="2025-11-06 tomorrow" readonly>
+                    </div>
+
+                    <div class="form-group date-group" id="return-date-group">
+                        <label for="return-date">Return Date</label>
+                        <input type="text" class="input-display flatpickr-input" id="return-date"
+                            placeholder="2025-11-09 Sunday" readonly>
+                    </div>
+
+                    <div class="form-group" id="passenger-group" style="min-width: 180px;">
+                        <label>Passenger type</label>
+                        <div style="padding-top: 15px;">
+                            <label style="position: static; margin-right: 15px;">
+                                <input type="checkbox" name="passengerType" value="children"> With children
+                            </label>
+                            <label style="position: static;">
+                                <input type="checkbox" name="passengerType" value="baby"> With baby
+                            </label>
+                        </div>
+                    </div>
+
+                    <button class="search-button">Search</button>
+                </div>
+
+            </div>
+            <div class="ad-banner">
+                <img src="img/flightbanner.jpg" alt="Ad Banner"
+                    style="max-width: 1150px; height: auto; border-radius: 4px; height: 200px;">
+            </div>
+
+            <div id="city-selection-modal" class="city-modal">
+                <div class="city-modal-content">
+                    <span class="city-close">&times;</span>
+                    <h2>Select City</h2>
+
+                    <div class="city-tabs">
+                        <div class="city-tab active" data-city-type="domestic">Domestic</div>
+                        <div class="city-tab" data-city-type="international">International/Hong Kong, Macao and Taiwan
+                        </div>
+                    </div>
+
+                    <div class="city-list-container" id="city-list-container">
+                    </div>
+                    <input type="hidden" id="current-city-input">
+                </div>
+            </div>
+
+            <div class="low-price-alert-container">
+                <div class="low-price-alert-header">
+                    <div class="low-price-left">
+                        <h2 class="alert-title">Low price express report</h2>
+                        <div class="departure-input">Departure: <input type="text"
+                                placeholder="Please enter your departure"></div>
+                    </div>
+                    <a href="#" class="more-destinations">More destinations ></a>
+                </div>
+
+                <div class="carousel-wrapper">
+                    <button class="nav-button prev-button" aria-label="Previous"></button>
+                    <div class="carousel-content">
+                        <div class="card-page active" data-page="1">
+                            <div class="card-category">
+                                <h3 class="category-title"
+                                    style="background-color: #22bcb0; padding:20px 0px; color: white;">Savor the
+                                    historical city ></h3>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday,November 15,2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                            </div>
+
+                            <div class="card-category">
+                                <h3 class="category-title"
+                                    style="background-color: #ff6e6e; padding:20px 0px; color: white;">Must-visit
+                                    spots for online influencers ></h3>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                            </div>
+
+                            <div class="card-category">
+                                <h3 class="category-title"
+                                    style=" padding:20px 0px;background-color: #5d98ff; color: white;">Listen to
+                                    the charm of the ancient town ></h3>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="card-page" data-page="2">
+                            <div class="card-category">
+                                <h3 class="category-title"
+                                    style=" padding:20px 0px;background-color: #22bcb0; color: white;">Food Ranking >
+                                </h3>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                            </div>
+                            <div class="card-category">
+                                <h3 class="category-title"
+                                    style=" padding:20px 0px;background-color: #ff6e6e; color: white;">Listen to
+                                    the charm of the ancient town ></h3>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                            </div>
+
+                            <div class="card-category">
+                                <h3 class="category-title"
+                                    style=" padding:20px 0px;background-color: #5d98ff; color: white;">Savor the
+                                    historical city ></h3>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                               <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                               <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-page" data-page="3">
+                            <div class="card-category">
+                                <h3 class="category-title"
+                                    style=" padding:20px 0px;background-color: #22bcb0; color: white;">Traveling to
+                                    famous mountains and rivers ></h3>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                            </div>
+                            <div class="card-category">
+                                <h3 class="category-title"
+                                    style=" padding:20px 0px;background-color: #ff6e6e; color: white;">Weekend
+                                    worry-free travel ></h3>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                            </div>
+                            <div class="card-category">
+                                <h3 class="category-title"
+                                    style=" padding:20px 0px;background-color: #5d98ff; color: white;">Savor the
+                                    historical city ></h3>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-page" data-page="4">
+                            <div class="card-category">
+                                <h3 class="category-title"
+                                    style=" padding:20px 0px;background-color: #22bcb0; color: white;">Falling in
+                                    love with the grasslands ></h3>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                                <div class="flight-card">
+                                    <div style="display: flex;">
+                                    <div class="card-img-placeholder"
+                                        style="background-image: url(img/OIP.jpg);"></div>
+                                    <div>
+                                    <p class="flight-info">Shan... → Chan...<br> <span class="price-from">From ¥ 200</span>
+                                    </p></div></div>
+                                    <div class="CardRightPlacement">
+                                    <p class="flight-date">Saturday, November 15, 2025</p>
+                                    <p class="discount">0.9 discount</p></div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <button class="nav-button next-button" aria-label="Next"></button>
+                </div>
+            </div>
+
+
+            <div class="low-price-map-container">
+                <div class="low-price-map-header">
+                    <h2 class="map-title">Low-price maps</h2>
+                    <div class="departure-point">Departure point: <input type="text"
+                            placeholder="Please enter your departure"></div>
+                    <a href="#" class="more-destinations">More destinations ></a>
+                </div>
+
+                <div class="map-content-wrapper">
+                    <div class="destination-list-panel">
+                        <h3 class="list-title">Lowest price destination within a month</h3>
+
+                        <div class="destination-card active">
+                            <div class="card-image-wrapper">
+                                <img src="img/OIP.jpg" alt="Xiamen" class="destination-image">
+                            </div>
+                            <div class="card-info">
+                                <div class="city-line">
+                                    <span class="city-name">Xiamen</span>
+                                    <a href="#" class="more-flights">More flights ></a>
+                                </div>
+                                <p class="tag-line">
+                                    <span class="tag">Gulangyu</span>
+                                    <span class="tag">Xiamen Botanic...</span>
+                                </p>
+                                <p class="flight-detail">Went on Wednesday, December 3rd</p>
+                                <span class="price-display">¥ 200</span>
+                            </div>
+                            <div class="scroll-handle"></div>
+                        </div>
+
+                        <div class="destination-card">
+                            <div class="card-image-wrapper">
+                                <img src="img/OIP.jpg" alt="Harbin" class="destination-image">
+                            </div>
+                            <div class="card-info">
+                                <div class="city-line">
+                                    <span class="city-name">Harbin</span>
+                                    <a href="#" class="more-flights">More flights ></a>
+                                </div>
+                                <p class="tag-line">
+                                    <span class="tag">Harbin Ice and ...</span>
+                                    <span class="tag">Northeast Tiger ...</span>
+                                </p>
+                                <p class="flight-detail">Go on Tuesday, November 11th</p>
+                                <span class="price-display">¥ 200</span>
+                            </div>
+                            <div class="scroll-handle"></div>
+                        </div>
+
+                        <div class="destination-card">
+                            <div class="card-image-wrapper">
+                                <img src="img/OIP.jpg" alt="Qingdao" class="destination-image">
+                            </div>
+                            <div class="card-info">
+                                <div class="city-line">
+                                    <span class="city-name">Qingdao</span>
+                                    <a href="#" class="more-flights">More flights ></a>
+                                </div>
+                                <p class="tag-line">
+                                    <span class="tag">Qingdao Beer M...</span>
+                                    <span class="tag">Laoshan Scenic...</span>
+                                </p>
+                                <p class="flight-detail">Go on Sunday, November 9th</p>
+                                <span class="price-display">¥ 200</span>
+                            </div>
+                            <div class="scroll-handle"></div>
+                        </div>
+
+                        <div class="destination-card">
+                            <div class="card-image-wrapper">
+                                <img src="img/OIP.jpg" alt="Shanghai" class="destination-image">
+                            </div>
+                            <div class="card-info">
+                                <div class="city-line">
+                                    <span class="city-name">Shanghai</span>
+                                    <a href="#" class="more-flights">More flights ></a>
+                                </div>
+                                <p class="tag-line">
+                                    <span class="tag">The Bund</span>
+                                    <span class="tag">Oriental Pearl...</span>
+                                </p>
+                                <p class="flight-detail">Go on Saturday, November 15th</p>
+                                <span class="price-display">¥ 230</span>
+                            </div>
+                            <div class="scroll-handle"></div>
+                        </div>
+
+                        <div class="destination-card">
+                            <div class="card-image-wrapper">
+                                <img src="img/OIP.jpg" alt="Beijing" class="destination-image">
+                            </div>
+                            <div class="card-info">
+                                <div class="city-line">
+                                    <span class="city-name">Beijing</span>
+                                    <a href="#" class="more-flights">More flights ></a>
+                                </div>
+                                <p class="tag-line">
+                                    <span class="tag">Great Wall</span>
+                                    <span class="tag">Forbidden City</span>
+                                </p>
+                                <p class="flight-detail">Go on Tuesday, November 18th</p>
+                                <span class="price-display">¥ 250</span>
+                            </div>
+                            <div class="scroll-handle"></div>
+                        </div>
+                    </div>
+
+                    <div class="map-placeholder">
+                        <div id="baidu-map-placeholder">
+                            <p class="map-note">Map content would be loaded here.</p>
+                            <div class="map-overlay">
+                                <div class="map-popup active" style="top: 55%; left: 60%;">
+                                    <img src="img/OIP.jpg" alt="Xiamen" class="popup-thumb">
+                                    <div class="popup-info">
+                                        <span class="popup-city">Xiamen</span>
+                                        <span class="popup-price">¥ 200</span>
+                                    </div>
+                                </div>
+                                <div class="map-controls">
+                                    <button class="map-control-btn zoom-in">+</button>
+                                    <button class="map-control-btn zoom-out">-</button>
+                                </div>
+                                <div class="map-full-screen-btn"></div>
+                            </div>
+                        </div>
+                        <div class="baidu-credit">
+                            <p>© 2025 Baidu - GS(2023)4125 - Class A Surveying and Mapping Qualification Certificate No.
+                                11111142 - Beijing ICP License No. 030173 - Data © Baidu Smart</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="airline-offers-container">
+                <h2 class="section-title">Airline Special Offers Zone</h2>
+
+                <div class="logo-carousel-wrapper">
+                    <button class="nav-button prev-logo-button" aria-label="Previous Airlines"></button>
+                    <div class="logo-carousel-content">
+                        <div class="logo-group active" data-page="1">
+                            <button class="airline-logo" data-airline-id="myanmarNationalAirlines">
+                                <img src="img/airline_myanmar_national.png" alt="Myanmar National AirlinesLogo">
+                                <span class="airline-name">Myanmar National Airlines</span>
+                            </button>
+                            <button class="airline-logo" data-airline-id="maiAirlines">
+                                <img src="img/airline_mai.png" alt="Mai Airlines Logo">
+                                <span class="airline-name">Mai Airlines</span>
+                            </button>
+                            <button class="airline-logo" data-airline-id="airThanlwin">
+                                <img src="img/airline_thanlwin.jpg" alt="Air Thanlwin Logo">
+                                <span class="airline-name">Air Thanlwin</span>
+                            </button>
+                            <button class="airline-logo" data-airline-id="mannYadanarponAirlines">
+                                <img src="img/airline_mann_yadanarpon.png" alt="Mann Yadanarpon Airlines Logo">
+                                <span class="airline-name">Mann Yadanarpon Airlines</span>
+                            </button>
+                            <button class="airline-logo" data-airline-id="chinaSouthernAirlines">
+                                <img src="img/airline_china_southern.png" alt="China Southern Airlines Logo">
+                                <span class="airline-name">China Southern Airlines</span>
+                            </button>
+                            <button class="airline-logo" data-airline-id="chinaEasternAirlines">
+                                <img src="img/airline_china_eastern.jpg" alt="China Eastern Logo">
+                                <span class="airline-name">China Eastern Airlines</span>
+                            </button>
+                            <!-- <button class="airline-logo" data-airline-id="spring">
+                                <img src="img/airLogo.png" alt="Spring Airlines Logo">
+                                <span class="airline-name">Spring Airlines</span>
+                            </button>
+                            <button class="airline-logo" data-airline-id="hainan">
+                                <img src="img/airLogo.png" alt="Hainan Airlines Logo">
+                                <span class="airline-name">Hainan Airlines</span>
+                            </button>
+                            <button class="airline-logo" data-airline-id="juneyao">
+                                <img src="img/airLogo.png" alt="Juneyao Airlines Logo">
+                                <span class="airline-name">Juneyao Airlines</span>
+                            </button>
+                            <button class="airline-logo" data-airline-id="tianjin">
+                                <img src="img/airLogo.png" alt="Tianjin Airlines Logo">
+                                <span class="airline-name">Tianjin Airlines</span>
+                            </button> -->
+                        </div>
+                        <!-- <div class="logo-group" data-page="2">
+                            <button class="airline-logo" data-airline-id="airchina-2">
+                                <img src="img/airLogo.png" alt="Placeholder Logo 11">
+                                <span class="airline-name">Air China 2</span>
+                            </button>
+                            <button class="airline-logo" data-airline-id="chinasouthern-2">
+                                <img src="img/airLogo.png" alt="Placeholder Logo 12">
+                                <span class="airline-name">CS Air 2</span>
+                            </button>
+                            <button class="airline-logo" data-airline-id="chinaeastern-2">
+                                <img src="img/airLogo.png" alt="Placeholder Logo 13">
+                                <span class="airline-name">CE Air 2</span>
+                            </button>
+                            <button class="airline-logo" data-airline-id="shenzhen-2">
+                                <img src="img/airLogo.png" alt="Placeholder Logo 14">
+                                <span class="airline-name">Shenzhen 2</span>
+                            </button>
+                            <button class="airline-logo" data-airline-id="luckyair-2">
+                                <img src="img/airLogo.png" alt="Placeholder Logo 15">
+                                <span class="airline-name">Lucky Air 2</span>
+                            </button>
+                            <button class="airline-logo" data-airline-id="westair-2">
+                                <img src="img/airLogo.png" alt="Placeholder Logo 16">
+                                <span class="airline-name">West air 2</span>
+                            </button>
+                            <button class="airline-logo" data-airline-id="spring-2">
+                                <img src="img/airLogo.png" alt="Placeholder Logo 17">
+                                <span class="airline-name">Spring Air 2</span>
+                            </button>
+                            <button class="airline-logo" data-airline-id="hainan-2">
+                                <img src="img/airLogo.png" alt="Placeholder Logo 18">
+                                <span class="airline-name">Hainan Air 2</span>
+                            </button>
+                            <button class="airline-logo" data-airline-id="juneyao-2">
+                                <img src="img/airLogo.png" alt="Placeholder Logo 19">
+                                <span class="airline-name">Juneyao 2</span>
+                            </button>
+                            <button class="airline-logo" data-airline-id="tianjin-2">
+                                <img src="img/airLogo.png" alt="Placeholder Logo 20">
+                                <span class="airline-name">Tianjin Air 2</span>
+                            </button>
+                        </div> -->
+                    </div>
+                    <button class="nav-button next-logo-button" aria-label="Next Airlines"></button>
+                </div>
+
+                <div class="airline-details-section">
+                    <div class="airline-detail-item active" data-airline-id="myanmarNationalAirlines">
+                        <div class="detail-header">
+                            <img src="img/airline_myanmar_national.png" alt="Myanmar National Airline Logo" class="large-logo">
+                            <div class="description-box">
+                                <p class="description-text">
+                                    
+
+Myanmar National Airlines is the national flag carrier of Myanmar and has the most extensive route network within our country. Our airline has been in existence for over 65 years and we are one of the oldest and most experienced airlines in Asia.
+
+                                </p>
+                                <a href="#" class="view-more">View more</a>
+                            </div>
+                        </div>
+
+                        <!-- <div class="departure-links-wrapper">
+                            <span class="departure-label">Departure point:</span>
+                            <div class="departure-links">
+                                <a href="#" class="departure-link active" data-city="beijing">Beijing</a>
+                                <a href="#" class="departure-link" data-city="shanghai">Shanghai</a>
+                                <a href="#" class="departure-link" data-city="tianjin">Tianjin</a>
+                                <a href="#" class="departure-link" data-city="chengdu">Chengdu</a>
+                                <a href="#" class="departure-link" data-city="chongqing">Chongqing</a>
+                                <a href="#" class="departure-link" data-city="xi'an">Xi'an</a>
+                                <a href="#" class="departure-link" data-city="wuhan">Wuhan</a>
+                                <a href="#" class="departure-link" data-city="guangzhou">Guangzhou</a>
+                                <a href="#" class="departure-link" data-city="shenzhen">Shenzhen</a>
+                            </div>
+                        </div>
+
+                        <div class="offer-cards-grid active" data-city="beijing">
+                            <div class="offer-card">
+                                <p class="route">Beijing → Shanghai</p>
+                                <p class="date-discount">Saturday, November 8, 2025 <span class="discount">24%
+                                        off</span></p>
+                                <p class="price">Starting from <span class="price-value">¥ 500</span></p>
+                            </div>
+                            <div class="offer-card">
+                                <p class="route">Beijing → Chengdu</p>
+                                <p class="date-discount">Tuesday, November 11, 2025 <span class="discount">17%
+                                        off</span></p>
+                                <p class="price">Starting from <span class="price-value">¥ 480</span></p>
+                            </div>
+                            <div class="offer-card">
+                                <p class="route">Beijing → Guangzhou</p>
+                                <p class="date-discount">Wednesday, November 12, 2025 <span class="discount">17%
+                                        off</span></p>
+                                <p class="price">From <span class="price-value">¥ 540</span></p>
+                            </div>
+                            <div class="offer-card">
+                                <p class="route">Beijing → Shenzhen</p>
+                                <p class="date-discount">Tuesday, November 11, 2025 <span class="discount">17%
+                                        off</span></p>
+                                <p class="price">Starting from <span class="price-value">¥ 600</span></p>
+                            </div>
+                            <div class="offer-card">
+                                <p class="route">Beijing → Chongqing</p>
+                                <p class="date-discount">Tuesday, November 11, 2025 <span class="discount">16%
+                                        off</span></p>
+                                <p class="price">Starting from <span class="price-value">¥ 500</span></p>
+                            </div>
+                            <div class="offer-card">
+                                <p class="route">Beijing → Hangzhou</p>
+                                <p class="date-discount">Monday, November 10, 2025 <span class="discount">13% off</span>
+                                </p>
+                                <p class="price">Starting from <span class="price-value">¥ 400</span></p>
+                            </div>
+                            <div class="offer-card">
+                                <p class="route">Beijing → Kunming</p>
+                                <p class="date-discount">Wednesday, November 12, 2025 <span class="discount">26%
+                                        off</span></p>
+                                <p class="price">Starting from <span class="price-value">¥ 660</span></p>
+                            </div>
+                            <div class="offer-card">
+                                <p class="route">Beijing → Sanya</p>
+                                <p class="date-discount">Tuesday, November 11, 2025 <span class="discount">30%
+                                        off</span></p>
+                                <p class="price">Starting from <span class="price-value">¥ 1330</span></p>
+                            </div>
+                        </div>
+
+                        <div class="offer-cards-grid" data-city="shanghai">
+                            <div class="offer-card">... Shanghai Offers ...</div>
+                        </div> -->
+
+                    </div>
+
+                    <div class="airline-detail-item" data-airline-id="maiAirlines">
+                        <div class="detail-header">
+                            <img src="img/airline_mai.png" alt="MAI Airlines Logo" class="large-logo">
+                            <div class="description-box">
+                                <p class="description-text">Myanmar Airways International (MAI) was founded in 1993 as an international airline operating out of Myanmar. Since our inception, we have been privileged to collaborate with a wide array of stakeholders, making air travel more accessible and contributing to the socio-economic growth of Myanmar. In 2019, MAI, along with our sister carrier Mingalar (formerly Air KBZ), entered a new chapter in strategic expansion and business realignment under the ownership of the 24 Hour Group of Companies, led by Chairman U Aung Aung Zaw.
+</p>
+                                <a href="#" class="view-more">View more</a>
+                            </div>
+                        </div>
+
+                        <div class="offer-cards-grid active" data-city="yangon">
+                            <div class="offer-card">
+                                <p class="route"style="color: #22bcb0; font-weight: bold;">Yangon - Bangkok </p>
+                                <!-- <p class="date-discount">Saturday, November 8, 2025 <span class="discount">24%
+                                        off</span></p> -->
+                                <p class="price">ECONOMY FROM: <span class="price-value">287,300MMK</span></p>
+                            </div>
+                            <div class="offer-card">
+                                <p class="route"style="color: #22bcb0; font-weight: bold;">Mandalay - Bangkok </p>
+                                <!-- <p class="date-discount">Tuesday, November 11, 2025 <span class="discount">17%
+                                        off</span></p> -->
+                                 <p class="price">ECONOMY FROM: <span class="price-value">399,300MMK</span></p>
+                            </div>
+                            <div class="offer-card">
+                                <p class="route"style="color: #22bcb0; font-weight: bold;">Yangon - Singapore</p>
+                                <!-- <p class="date-discount">Tuesday, November 11, 2025 <span class="discount">17%
+                                        off</span></p> -->
+                                 <p class="price">ECONOMY FROM: <span class="price-value">577,000MMK</span></p>
+                            </div>
+                            <div class="offer-card">
+                                <p class="route"style="color: #22bcb0; font-weight: bold;">Yangon - Noi Bai</p>
+                                <!-- <p class="date-discount">Tuesday, November 11, 2025 <span class="discount">17%
+                                        off</span></p> -->
+                                 <p class="price">ECONOMY FROM: <span class="price-value">485,000MMK</span></p>
+                            </div>
+                            <div class="offer-card">
+                                <p class="route"style="color: #22bcb0; font-weight: bold;">Yangon -  Kuala Lumpur</p>
+                                <!-- <p class="date-discount">Tuesday, November 11, 2025 <span class="discount">17%
+                                        off</span></p> -->
+                                 <p class="price">ECONOMY FROM: <span class="price-value">413,000MMK</span></p>
+                            </div>
+                            <div class="offer-card">
+                                <p class="route" style="color: #22bcb0; font-weight: bold;">Yangon -  Guangzhou</p>
+                                <!-- <p class="date-discount">Tuesday, November 11, 2025 <span class="discount">17%
+                                        off</span></p> -->
+                                 <p class="price">ECONOMY FROM: <span class="price-value">789,000MMK</span></p>
+                            </div>
+                            <!-- <div class="offer-card">
+                                <p class="route">Beijing → Kunming</p>
+                                <p class="date-discount">Wednesday, November 12, 2025 <span class="discount">26%
+                                        off</span></p>
+                                <p class="price">Starting from <span class="price-value">¥ 660</span></p>
+                            </div>
+                            <div class="offer-card">
+                                <p class="route">Beijing → Sanya</p>
+                                <p class="date-discount">Tuesday, November 11, 2025 <span class="discount">30%
+                                        off</span></p>
+                                <p class="price">Starting from <span class="price-value">¥ 1330</span></p>
+                            </div> -->
+                        </div>
+                    </div>
+
+                    <div class="airline-detail-item" data-airline-id="airThanlwin">
+                        <div class="detail-header">
+                            <img src="img/airline_thanlwin.jpg" alt="Air Thanlwin Logo" class="large-logo">
+                            <div class="description-box">
+                                <p class="description-text">Air Thanlwin Holding Ltd. was founded in February 2014, and boasts a remarkable safety record of many years without a single accident or incident. In a journey spanning nearly four years, Air Thanlwin made a strategic decision in 2019 to redefine its brand identity. Since that pivotal moment, Air Thanlwin has consistently delivered scheduled and charter services from its Yangon hub, connecting a diverse range of commercial and tourist destinations.
+</p>
+                                <a href="#" class="view-more">View more</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="airline-detail-item" data-airline-id="mannYadanarponAirlines">
+                        <div class="detail-header">
+                            <img src="img/airline_mann_yadanarpon.png" alt="Mann Yadanarpon Airlines Logo" class="large-logo">
+                            <div class="description-box">
+                                <p class="description-text">Mann Yadanarpon Airlines (MYP) was established on 23 July 2013 and on 27 January 2014 the carrier was granted authorization by the Myanmar Investment Commission to conduct both domestic and international air transportation services. MYP commenced flying on 27 February 2014. With a commitment to fostering connections across Myanmar, particularly between Yangon and various key destinations, MYP aims to become a dependable domestic carrier. Led by experienced professionals from the aviation industry, MYP ensures effective administration and service delivery. Boasting a staff of approximately 500 individuals, MYP is well equipped to provide exceptional air travel experiences to our passengers. 
+
+</p>
+                                <a href="#" class="view-more">View more</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="airline-detail-item" data-airline-id="chinaSouthernAirlines">
+                        <div class="detail-header">
+                            <img src="img/airline_china_southern.png" alt="China Southern Airlines Logo" class="large-logo">
+                            <div class="description-box">
+                                <p class="description-text">China Southern Airlines' logo features a blue vertical tail fin with a brilliant red kapok. Its corporate mission of "Enabling More People to Enjoy Better Flights", core values of "Safety First and Customer Orientation", and China Southern Spirit of "Diligence, Practicality, Inclusiveness, and Innovation", are well aligned with the ambition to be a world-class air transportation company that is globally competitive. The airline has also identified "Creating a Globally Renowned Airline Brand" as its brand objective, "Reliability, Warmth, and Vitality" as its brand personality, and "Being an Industry Leader" as its brand position.
+
+
+</p>
+                                <a href="#" class="view-more">View more</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="airline-detail-item" data-airline-id="chinaEasternAirlines">
+                        <div class="detail-header">
+                            <img src="img/airline_china_eastern.jpg" alt="China Eastern Airlines Logo" class="large-logo">
+                            <div class="description-box">
+                                <p class="description-text">China Eastern Airlines Co., Ltd., headquartered in Shanghai, is one of the three major state-owned aviation transportation groups in China. It originated from the first civil aviation squadron, which was established in Shanghai in January 1957. China Eastern operates a fleet of over 800 aircrafts, which is one of the youngest fleets in the world. Moreover, it boasts the largest-scale widebody fleet with leading commercial and technical models in China. China Eastern is the global launch customer for the domestically manufactured C919 aircraft and currently operates the largest C919 fleet, with the most commercial routes served by this aircraft.
+
+</p>
+                                <a href="#" class="view-more">View more</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="service-footer-component">
+
+                <div class="top-service-links">
+                    <a href="#" class="service-link">
+                        <span class="icon" role="img" aria-label="Trustworthy icon">✅</span>
+                        <span class="text">安心订 放心飞</span>
+                    </a>
+                    <span class="separator">|</span>
+                    <a href="#" class="service-link">
+                        <span class="icon" role="img" aria-label="Trip guarantee icon">✈️</span>
+                        <span class="text">Trip guarantee</span>
+                    </a>
+                    <span class="separator">|</span>
+                    <a href="#" class="service-link">
+                        <span class="icon" role="img" aria-label="Price guarantee icon">🏷️</span>
+                        <span class="text">Price guarantee</span>
+                    </a>
+                    <span class="separator">|</span>
+                    <a href="#" class="service-link">
+                        <span class="icon" role="img" aria-label="24 hours service icon">📞</span>
+                        <span class="text">7*24 hours customer service</span>
+                    </a>
+                    <span class="separator">|</span>
+                    <a href="#" class="service-link">
+                        <span class="icon" role="img" aria-label="Emergency assistance icon">🚨</span>
+                        <span class="text">Emergency assistance</span>
+                    </a>
+                    <span class="separator">|</span>
+                    <a href="#" class="service-link">
+                        <span class="icon" role="img" aria-label="Peace of mind icon">🧘</span>
+                        <span class="text">Peace of mind 1+1</span>
+                    </a>
+                    <span class="separator">|</span>
+                    <a href="#" class="service-link">
+                        <span class="icon" role="img" aria-label="Combined transport icon">🚌</span>
+                        <span class="text">Combined transportation travel</span>
+                    </a>
+                </div>
+
+                <hr class="divider">
+
+                <div class="main-content-section">
+                    <div class="service-bulletin-area">
+                        <h3 class="area-title">Service Bulletin</h3>
+                        <div class="bulletin-links">
+                            <p>Air ticket booking service provider: <a href="#" class="bulletin-link">Shanghai Huacheng
+                                    Southwest International Travel Service Co, Ltd</a></p>
+                            <p>Notice on <a href="#" class="bulletin-link">Prohibition of Carrying Dangerous Goods on
+                                    Flights</a></p>
+                            <p><a href="#" class="bulletin-link">Reminder about fraudulent SMS calls</a></p>
+                        </div>
+                    </div>
+
+                    <div class="complaint-info-area">
+                        <p>How to accept complaints about <a href="#" class="bulletin-link">Kimberley air tickets</a></p>
+                        <p>Air ticket complaint acceptance hotline: <span class="info-value">95010</span></p>
+                        <p>Ticket complaint acceptance email: <span class="info-value">jawlws@kimberley.com</span></p>
+                    </div>
+
+                    <div class="qr-code-area">
+                        <div class="qr-box">
+                            <div class="qr-placeholder" style="background-image: url(img/qr.png);">
+                            </div>
+                            <div class="qr-text">
+                                <p class="qr-title">Ctrip APP</p>
+                                <p class="qr-description">Enjoy discounts on mobile phone orders<br>Check your order
+                                    anytime, anywhere</p>
+                            </div>
+                        </div>
+                        <div class="qr-box">
+                            <div class="qr-placeholder" style="background-image: url('img/qr.png');">
+                            </div>
+                            <div class="qr-text">
+                                <p class="qr-title">Kimberley special tickets</p>
+                                <p class="qr-description">A must-have for easy travel<br>Regular broadcast specials</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bottom-service-list">
+                    <p class="service-intro-text">
+                        Kimberley.com provides air ticket reservations and flight ticket inquiry schedules, fare inquiry and
+                        special air tickets, cheap air tickets, discount air ticket inquiry and booking services.
+                    </p>
+
+                    <div class="service-category">
+                        <span class="category-label">Popular routes:</span>
+                        <a href="#" class="service-item-link">Taiyuan to Beijing air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Shanghai to Guilin air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Hangzhou to Wuhan air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Hongzhou to Guangzhou air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Wuhan to Shenzhen air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Xi'an to Shenzhen air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Shenzhen to Shanghai air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Kunming to Shanghai air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Shanghai to Dalian air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Shanghai to Taiyuan air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Baotou to Beijing air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Xi'an to Guangzhou air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Fuzhou to Guangzhou air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Air tickets from Guangzhou to Xiamen</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Beijing to Zhenzhou air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Harbin to Shanghai air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Nanjing to Beijing air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Air tickets from Guiyang to Beijing</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Air tickets from Beijing to Shanghai</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Nanchang to Guangzhou air tickets</a>
+                    </div>
+
+                    <div class="service-category">
+                        <span class="category-label">Ticket Toolbox:</span>
+                        <a href="#" class="service-item-link">Discounted tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Flight schedule inquiry</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Flight status query</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Ticket map</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Check-in</a>
+                    </div>
+
+                    <div class="service-category">
+                        <span class="category-label">Discounted Tickets:</span>
+                        <a href="#" class="service-item-link">Special air tickets to Shanghai</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Special flights to Beijing</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Guangzhou special air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Shenzhen special air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Chongqing special air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Chengdu special air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Kunming special flight tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Xiamen special air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Special flights to Sanya</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Dalian special air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Ujiang special air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Tianjin special air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Fuzhou special air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Shenyang special air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Zhengzhou special flight tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Qingdao special air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Xi'an special flight tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Nanjing special air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Wuhan special air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Hangzhou special air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">More special fares</a>
+                    </div>
+
+                    <div class="service-category">
+                        <span class="category-label">Air tickets:</span>
+                        <a href="#" class="service-item-link">Spring Airlines</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">China Eastern Airlines</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Southern Airlines</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Air China</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Hainan Airlines</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Shenzhen Airlines</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Xiamen Airlines</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Shandong Airlines</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Juneyao Airlines</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Capital Airlines</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Sichuan Airlines</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Happiness Airlines</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Air tickets</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Lucky Airlines</a>
+                        <span class="bullet">|</span>
+                        <a href="#" class="service-item-link">Shanghai Airlines</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <footer class="main-ctrip-footer">
+                <div class="footer-content-wrapper">
+
+                    <div class="footer-column travel-info">
+                        <h4 class="column-title">Travel Information</h4>
+                        <div class="column-links-grid">
+                            <a href="#" class="footer-link">Hotel Index</a>
+                            <a href="#" class="footer-link">Strategy Index</a>
+                            <a href="#" class="footer-link">Flight Index</a>
+                            <a href="#" class="footer-link">Site Navigation</a>
+                            <a href="#" class="footer-link">Travel Index</a>
+                            <a href="#" class="footer-link">Cruise Index</a>
+                            <a href="#" class="footer-link">Corporate Travel Index</a>
+                        </div>
+                    </div>
+
+                    <div class="footer-column franchise-cooperation">
+                        <h4 class="column-title">Franchise cooperation</h4>
+                        <div class="column-links-grid">
+                            <a href="#" class="footer-link">Distribution Alliance</a>
+                            <a href="#" class="footer-link">Friendly Links</a>
+                            <a href="#" class="footer-link">Insurance Agency Cooperation</a>
+                            <a href="#" class="footer-link">Gift card</a>
+                            <a href="#" class="footer-link">Hotel Franchise</a>
+                            <a href="#" class="footer-link">Destination</a>
+                            <a href="#" class="footer-link">More franchise opportunities</a>
+                        </div>
+                    </div>
+
+                    <div class="footer-column about-ctrip">
+                        <h4 class="column-title">About Kimberley</h4>
+                        <div class="column-links-grid">
+                            <a href="#" class="footer-link">About Ctrip</a>
+                            <a href="#" class="footer-link">Kimberley Hot Topics</a>
+                            <a href="#" class="footer-link">Contact Us</a>
+                            <!-- <a href="#" class="footer-link">We are looking to recruit talented individuals.</a> -->
+                            <a href="#" class="footer-link">User Agreement</a>
+                            <a href="#" class="footer-link">Privacy Policy</a>
+                            <a href="#" class="footer-link">Business License</a>
+                            <a href="#" class="footer-link">Security Center</a>
+                            <a href="#" class="footer-link">Kimberley Content Center</a>
+                            <a href="#" class="footer-link">Intellectual property</a>
+                            <a href="#" class="footer-link">Trip.com Group</a>
+                        </div>
+                    </div>
+
+                    <div class="footer-column contact-qr-area">
+                        <div class="contact-info">
+                            <p class="contact-header">Within the territory: <span class="phone-number">88010</span></p>
+                            <p class="contact-header">Or <span class="phone-number">400-830-6666</span></p>
+                            <p>Hong Kong, China: <span class="phone-number">+852-3008-3205</span></p>
+                            <p>Macau, China: <span class="phone-number">+86-21 3406-4888</span></p>
+                            <p>Taiwan, China: <span class="phone-number">+86-21 3406-4888</span></p>
+                            <p>Other countries and regions: <span class="phone-number">+86-21-3406-4888</span></p>
+                        </div>
+
+                        <div class="qr-download-box">
+                            <div class="qr-placeholder" style="background-image: url('img/qr.png');">
+                            </div>
+                            <p class="qr-caption">Scan the QR code to download the Kimberley App</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-bottom-section">
+                    
+                    <p class="copyright-info">
+                        Copyright © 1999-2025, limberley.com. All rights reserved. | ICP License: 京ICP备0500130 | <a href="#"
+                            class="info-link">京ICP证030029号</a>-3 | <a href="#"
+                            class="info-link">闽ICP备0101051117491004200015号</a>
+                    </p>
+
+                    <p class="authority-info">
+                        <span class="authority-icon">🔴</span> <a href="#" class="info-link">Shanghai Public Security
+                            Bureau Registration No. 31010502002731</a> | <a href="#" class="info-link">Internet Drug
+                            Information Service Qualification Certificate</a> | <a href="#" class="info-link">
+                            (Shanghai) Online Medical Device Platform Registration No. (2022) 00031</a> | <a href="#"
+                            class="info-link">Shanghai Online Food Registration No. 0000011</a> | <a href="#"
+                            class="info-link"> Tourism and Vacation Qualification</a> | <a href="#"
+                            class="info-link">Platform Information</a>
+                    </p>
+
+                    <p class="report-info">
+                        Report hotline for illegal and harmful information: <span class="hotline">021-22230045</span> |
+                        National tourism complaint hotline: <span class="hotline">12345</span> | <a href="#"
+                            class="info-link commitment-link">Shanghai tourism website's commitment to fulfilling its
+                            main responsibility for integrity building</a>
+                    </p>
+
+                    <div class="certificate-logos" style="margin-left: 20%;">
+                        <div class="logo-placeholder" style="background-image: url(img/airLogo.png);"></div>
+                        <div class="logo-placeholder" style="background-image: url(img/airLogo.png);"></div>
+                        <div class="logo-placeholder" style="background-image: url(img/airLogo.png);"></div>
+                        <div class="logo-placeholder" style="background-image: url(img/airLogo.png);"></div>
+                        <div class="logo-placeholder" style="background-image: url(img/airLogo.png);"></div>
+                        <div class="logo-placeholder" style="background-image: url(img/airLogo.png);"></div>
+                        <div class="logo-placeholder" style="background-image: url(img/airLogo.png);"></div>
+                        <div class="logo-placeholder" style="background-image: url(img/airLogo.png);"></div>
+                        <div class="logo-placeholder" style="background-image: url(img/airLogo.png);"></div>
+                        <div class="logo-placeholder" style="background-image: url(img/airLogo.png);"></div>
+                    </div>
+                </div>
+            </footer>
+         
+
+
+
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script src="domesticAirfareScript.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+ <script>
+                function applyTheme(isDark) {
+                    const body = document.body;
+                    const icon = document.querySelector('#mToggle i');
+                    if(isDark) {
+                        body.classList.add('dark-mode');
+                        icon.className = 'fas fa-sun';
+                    } else {
+                        body.classList.remove('dark-mode');
+                        icon.className = 'fas fa-moon';
+                    }
+                }
+
+                const mToggle = document.getElementById('mToggle');
+                if(mToggle) {
+                    const saved = localStorage.getItem('theme') === 'dark';
+                    applyTheme(saved);
+                    mToggle.addEventListener('click', ()=>{
+                        const isDark = !document.body.classList.contains('dark-mode');
+                        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                        applyTheme(isDark);
+                    });
+                }
+
+                function syncWithSidebar(menuName, element) {
+                    document.querySelectorAll('.m-menu-box').forEach(box => box.classList.remove('active'));
+                    element.classList.add('active');
+                    const sidebarItem = document.querySelector(`.sidebar .menu-item[data-menu="${menuName}"]`);
+                    const subMenuArea = document.getElementById('subMenuArea');
+                    if (sidebarItem && subMenuArea) {
+                        const subMenuHtml = sidebarItem.querySelector('.sub-menu')?.innerHTML;
+                        if (subMenuHtml) {
+                            subMenuArea.innerHTML = `<ul class="m-dynamic-list">${subMenuHtml}</ul>`;
+                        } else {
+                            subMenuArea.innerHTML = `<p style="text-align:center; padding:10px; font-size:0.8em; color:#999;">No sub-items available</p>`;
+                        }
+                    }
+                }
+
+                document.addEventListener('DOMContentLoaded', () => {
+                    if (window.innerWidth <= 768) {
+                        const defaultBox = document.querySelector('.m-menu-box');
+                        if (defaultBox) syncWithSidebar('hotel', defaultBox);
+                    }
+                });
+
+                const menuItems = document.querySelectorAll(".lmenu-item");
+                const submenus = document.querySelectorAll(".submenu");
+                const menuImage = document.getElementById("menuImage");
+                const carouselWrapper = document.querySelector(".carousel-wrapper");
+
+                menuItems.forEach(item => {
+                    item.addEventListener("click", () => {
+                        menuItems.forEach(i => i.classList.remove("active"));
+                        item.classList.add("active");
+                        const target = item.dataset.menu;
+                        let anyActive = false;
+                        submenus.forEach(menu => {
+                            if (menu.id === target) {
+                                menu.classList.toggle("active");
+                                if (menu.classList.contains("active")) anyActive = true;
+                            } else {
+                                menu.classList.remove("active");
+                            }
+                        });
+                        if (anyActive) {
+                            menuImage.classList.add("hidden");
+                            carouselWrapper.classList.add("hidden");
+                        } else {
+                            menuImage.classList.remove("hidden");
+                            carouselWrapper.classList.remove("hidden");
+                        }
+                    });
+                });
+
+                document.addEventListener("click", (e) => {
+                    if (!document.getElementById("menuWrapper").contains(e.target)) {
+                        menuItems.forEach(i => i.classList.remove("active"));
+                        submenus.forEach(menu => menu.classList.remove("active"));
+                        menuImage.classList.remove("hidden");
+                        carouselWrapper.classList.remove("hidden");
+                    }
+                });
+
+                const data = ["Shanghai", "Beijing", "Chengdu", "Hangzhou", "West Lake", "Great Wall", "Bangkok", "Bali", "Tokyo", "Seoul", "Kuala Lumpur", "Paris", "London", "Rome", "Barcelona", "Florence"];
+                const input = document.getElementById("searchInput");
+                const resultsBox = document.getElementById("searchResults");
+
+                if(input) {
+                    input.addEventListener("input", () => {
+                        const value = input.value.toLowerCase();
+                        resultsBox.innerHTML = "";
+                        if (!value) {
+                            resultsBox.style.display = "none";
+                            return;
+                        }
+                        const matches = data.filter(item => item.toLowerCase().includes(value));
+                        if (matches.length === 0) {
+                            resultsBox.innerHTML = "<div>No results found</div>";
+                        } else {
+                            matches.forEach(item => {
+                                const div = document.createElement("div");
+                                div.textContent = item;
+                                div.onclick = () => {
+                                    alert("You selected: " + item);
+                                    resultsBox.style.display = "none";
+                                    input.value = item;
+                                };
+                                resultsBox.appendChild(div);
+                            });
+                        }
+                        resultsBox.style.display = "block";
+                    });
+                }
+
+                document.addEventListener("click", e => {
+                    if (!e.target.closest(".search-wrapper") && resultsBox) {
+                        resultsBox.style.display = "none";
+                    }
+                });
+
+                const cardsPerPage = 5;
+                const section = document.querySelector(".travel-section");
+                const travelcards = Array.from(section.querySelectorAll(".travel-link"));
+                const pagination = document.getElementById("pagination");
+                const pageButtons = pagination.querySelectorAll("button");
+
+                function showPage(page) {
+                    travelcards.forEach((card, index) => {
+                        const start = (page - 1) * cardsPerPage;
+                        const end = page * cardsPerPage;
+                        card.style.display = index >= start && index < end ? "block" : "none";
+                    });
+                    pageButtons.forEach(btn => btn.classList.remove("active"));
+                    pagination.querySelector(`button[data-page="${page}"]`).classList.add("active");
+                    section.scrollIntoView({ behavior: "smooth" });
+                }
+
+                pageButtons.forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        const page = Number(btn.dataset.page);
+                        showPage(page);
+                    });
+                });
+
+                showPage(1);
+            </script>
+
+            <style>
+                @media (max-width: 1024px) {
+                    main { flex-direction: column; }
+                    .theme-toggle-container { top: 10px; right: 10px; }
+                    .theme-toggle-btn { width: 45px; height: 45px; font-size: 1.1em; }
+                    #citiesDropdown { width: 400px; grid-template-columns: repeat(3, 1fr); }
+                }
+
+                @media (max-width: 768px) {
+                    main { padding: 10px; }
+                    #hotel-list-container { grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 15px; }
+                    #citiesDropdown { width: 300px; grid-template-columns: repeat(2, 1fr); padding: 15px; }
+                    .theme-toggle-container { top: 5px; right: 5px; }
+                    .theme-toggle-btn { width: 40px; height: 40px; font-size: 1em; }
+                }
+
+                @media (max-width: 480px) {
+                    #citiesDropdown { width: 250px; grid-template-columns: 1fr; }
+                    .section > div { flex-direction: column; }
+                }
+
+                body.dark-mode .hotel-card { background: var(--card-dark); }
+                body.dark-mode .section { background: var(--card-dark); }
+                body.dark-mode .footer { background: var(--card-dark); }
+                body.dark-mode h2, body.dark-mode h3, body.dark-mode h4 { color: var(--text-dark); }
+                body.dark-mode p { color: #b0b0b0; }
+                body.dark-mode input, body.dark-mode select { background: var(--card-dark); color: var(--text-dark); }
+                body.dark-mode .search-container { background: var(--card-dark); border-color: var(--primary-color); }
+
+                @media (max-width: 1024px) {
+                    main, .section { padding: 15px 10px; margin: 0; }
+                    .weekend-section { display: flex; overflow-x: auto; gap: 10px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 10px; }
+                    .weekend-section .weekend-card { flex: 0 0 80%; scroll-snap-align: start; }
+                    h2, h3, h4 { font-size: 1em; line-height: 1.3em; margin-bottom: 5px; }
+                    p { font-size: 0.75em; line-height: 1.2em; }
+                    input, select, button { width: 100%; padding: 8px; font-size: 0.9em; }
+                    .theme-toggle-container { top: 5px; right: 5px; }
+                    .theme-toggle-btn { width: 40px; height: 40px; font-size: 1em; }
+                }
+
+                @media (max-width: 480px) {
+                    #citiesDropdown { width: 250px; grid-template-columns: 1fr; }
+                    .section > div { flex-direction: column; }
+                }
+
+                @media (max-width: 768px) {
+                    body { overflow-x: hidden; }
+                    main, section, footer { margin: 10px !important; margin-top: 0px; padding: 10px !important; padding-top: 0px; }
+                    main, section, footer { width: 100% !important; max-width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; }
+                }
+
+                .mobile-menu-component { display: none; }
+
+                @media (max-width: 768px) {
+                    .mobile-menu-component { display: block; padding: 0px 0; background: var(--bg-light); margin-bottom: 70px; }
+                    .m-scroll-wrapper { display: flex; overflow-x: auto; gap: 12px; padding: 10px 15px 10px 15px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+                    .m-scroll-wrapper::-webkit-scrollbar { display: none; }
+                    .m-menu-box { flex: 0 0 80px; height: 80px; background: var(--card-light); border: 1px solid var(--border-light); border-radius: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; scroll-snap-align: start; transition: 0.3s; }
+                    .m-menu-box i { font-size: 1.5em; color: #666; }
+                    .m-menu-box span { font-size: 0.75em; font-weight: 500; color: #444; }
+                    .m-menu-box.active { border-color: var(--primary-color); background: rgba(0, 184, 148, 0.05); }
+                    .m-menu-box.active i, .m-menu-box.active span { color: var(--primary-color); }
+                    .m-submenu-container { margin: 10px 15px; padding: 15px; background: var(--card-light); border-radius: 8px; box-shadow: 0 2px 8px var(--shadow-light); min-height: 50px; }
+                    .submenu-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+                    .submenu-item { font-size: 0.85em; color: var(--primary-color); padding: 8px; background: var(--bg-light); border-radius: 4px; text-align: center; }
+                }
+
+                @media (max-width: 768px) {
+                    .m-submenu-container { margin: 10px 15px; margin-top: 0px; padding: 5px; background: var(--card-light); border-radius: 12px; box-shadow: 0 4px 12px var(--shadow-light); border: 1px solid var(--border-light); min-height: 0px; }
+                    .m-dynamic-list { list-style: none; padding: 0; margin: 0; }
+                    .m-dynamic-list li { border-bottom: 1px solid var(--border-light); }
+                    .m-dynamic-list li:last-child { border-bottom: none; }
+                    .m-dynamic-list a { display: block; padding: 14px 15px; color: var(--text-light); text-decoration: none; font-size: 0.9em; transition: background 0.2s; }
+                    .m-dynamic-list a:active { background: var(--bg-light); color: var(--primary-color); }
+                }
+
+                @media (min-width: 769px) {
+                    .mobile-menu-component { display: none; }
+                }
+            </style>
+        </main>
+    </div>
+
+    <!-- ===== Mobile Bottom Navigation (Mobile Only) ===== -->
+    <div class="m-bottom">
+        <div class="m-item active">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </div>
+        <div class="m-item">
+            <i class="fa-solid fa-users"></i>
+            <span>Community</span>
+        </div>
+        <div class="m-item">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span>My Orders</span>
+        </div>
+        <div class="m-item">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>Information</span>
+        </div>
+        <div class="m-item">
+            <i class="fa-solid fa-user"></i>
+            <span>Account</span>
+        </div>
+    </div>
+</body>
+</html>
